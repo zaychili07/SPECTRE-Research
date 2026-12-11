@@ -1,0 +1,15 @@
+{
+  "adopted_by": "EXPLICIT_OWNER_CHAT_INSTRUCTION",
+  "document_id": "PSS-SPECTRE-GOV-ARITH-001",
+  "effective_date": "2026-10-30",
+  "existing_maximum_mrr25_target_preserved": true,
+  "machine_record_sha256": "A77178932691DB346662F7788DEFF8A381D57284DB035778E15EA60CE40FEEBA",
+  "markdown_sha256": "82B77D09E9A16287B6CFEB4575F9121AD2AD258CF148B71A0A7EB65BD62F62BE",
+  "owner_instruction": "yeah thats our desired goal brother that should be a mission lock for us.",
+  "prior_release_or_result_bytes_modified": false,
+  "scientific_execution_performed": false,
+  "status": "ACTIVE_OWNER_ADOPTED",
+  "timezone": "America/New_York",
+  "version": "1.0.0",
+  "windows_project_installation_claimed": false
+}

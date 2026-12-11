@@ -1,0 +1,22 @@
+{
+  "effective_date": "2026-10-30",
+  "locks": [
+    {
+      "document_id": "PSS-SPECTRE-GOV-MRR25-001",
+      "path": "maximum_mrr25_target/MISSION_TARGET.json",
+      "sha256": "96F6E637A65F2BF9FF07282BA78814ED8364C352298D4A49740F2352D5DFE13D",
+      "status": "ACTIVE_TARGET__ATTAINMENT_NOT_DEMONSTRATED"
+    },
+    {
+      "document_id": "PSS-SPECTRE-GOV-ARITH-001",
+      "path": "ARITHMETIC_FIRST_LOCK.json",
+      "sha256": "A77178932691DB346662F7788DEFF8A381D57284DB035778E15EA60CE40FEEBA",
+      "status": "ACTIVE"
+    }
+  ],
+  "new_lock_adds_research_method_constraint": true,
+  "new_lock_replaces_prior_locks": false,
+  "project": "PSS-SPECTRE",
+  "version": "1.0.0",
+  "windows_project_installation_claimed": false
+}

@@ -1,0 +1,5 @@
+3 Questions SPECTRE should ask when doing research literature
+
+1. What have researchers already established? Identify each system's mechanisms, data populations, reported results, failure surfaces and licensing boundaries.
+2. What remains insufficiently demonstrated? Especially whether context-dependent weak evidence and residual reinvestigation improve exact molecular reconstruction, rather than merely generating more candidate explanations.
+3. What experiment would distinguish SPECTRE from prior work? Compare conventional filtering, chemically informed denoising, existing representation/search methods, and a bounded SPECTRE evidence-graph approach using controlled candidate budgets and the same molecule-level validation protocol.

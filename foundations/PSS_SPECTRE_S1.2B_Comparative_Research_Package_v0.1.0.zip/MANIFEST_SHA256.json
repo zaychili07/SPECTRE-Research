@@ -1,0 +1,37 @@
+{
+  "bundle_id": "SPECTRE-S1.2B-COMP-20261013",
+  "version": "0.1.0",
+  "prepared": "2026-10-13",
+  "model_authority": "HOLD",
+  "parent_blueprint": "PSS_SPECTRE_Blueprint_v0.2.0.docx",
+  "dataset_evaluation_performed": false,
+  "source_count": 18,
+  "comparison_method_count": 15,
+  "files": [
+    {
+      "filename": "PSS_SPECTRE_S1.2B_Comparative_Methods_and_Gap_Analysis_v0.1.0.docx",
+      "bytes": 46469,
+      "sha256": "0948929ce7858f377cea0cbd6bac73fbf9e98343dffd799b213cf953275efbae"
+    },
+    {
+      "filename": "SPECTRE_S1.2B_COMPARATIVE_METHOD_MATRIX_v0.1.0.csv",
+      "bytes": 4827,
+      "sha256": "658a842b2a5fb01540af00d545b300ef8ffdfc95708ebe3ee96915a428236eb1"
+    },
+    {
+      "filename": "SPECTRE_S1.2B_EXPERIMENT_PRECOMMIT_DRAFT_v0.1.0.md",
+      "bytes": 9277,
+      "sha256": "56969d57c67a43a6e1c177cd013ff421594efd23abe3a621931e423e209a1145"
+    },
+    {
+      "filename": "SPECTRE_S1.2B_SOURCE_REGISTER_v0.1.0.csv",
+      "bytes": 4420,
+      "sha256": "aa3515e25eb80e77c18f0b35c20a610d2ed18398a55111cea6ab3d59e56ae9f1"
+    },
+    {
+      "filename": "README_S1.2B.md",
+      "bytes": 1324,
+      "sha256": "15e62fd5a4d26f91d4e0279c7c5a5dc33a0975a0455818136e76efe02003a531"
+    }
+  ]
+}

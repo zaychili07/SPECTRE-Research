@@ -1,0 +1,13 @@
+# Local runtime artifacts are not part of the research source snapshot.
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.streamlit/secrets.toml
+external_models/
+local_data/
+local_runs/
+restored/
+.DS_Store
+Thumbs.db

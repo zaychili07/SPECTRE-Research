@@ -1,0 +1,52 @@
+{
+  "attainment_condition": "CORRECT_STRUCTURE_AT_RANK_1_FOR_EVERY_SCORED_MOLECULE_UNDER_OFFICIAL_SCORER",
+  "attainment_population": "OFFICIAL_FINAL_SCORED_MOLECULES",
+  "authority": "EXPLICIT_OWNER_INSTRUCTION_IN_CURRENT_CONVERSATION",
+  "carry_forward_to_future_releases": true,
+  "competition": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "current_official_score_claimed": null,
+  "document_id": "PSS-SPECTRE-GOV-MRR25-001",
+  "effective_date": "2026-10-30",
+  "evaluation_integrity": {
+    "evaluation_truth_leakage_allowed": false,
+    "full_predeclared_denominator_required": true,
+    "posthoc_case_exclusion_or_replacement_allowed": false,
+    "proxy_or_local_score_can_establish_official_attainment": false,
+    "truth_based_candidate_insertion_allowed": false
+  },
+  "metric": "MRR@25",
+  "metric_definition": {
+    "aggregation": "ARITHMETIC_MEAN_OVER_FULL_SCORED_MOLECULE_DENOMINATOR",
+    "correct_absent_from_top25": 0,
+    "correct_at_rank_r": "1/r",
+    "evaluation_unit": "MOLECULE",
+    "maximum_guesses": 25,
+    "official_matching": "TAUTOMER_CANONICALIZED_INCHIKEY14_CONNECTIVITY",
+    "published_rdkit_version": "2026.03.3"
+  },
+  "official_source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview/evaluation",
+  "prior_result_bytes_modified_by_this_lock": false,
+  "project": "PSS-SPECTRE",
+  "research_continuity": {
+    "earlier_e1_p2_specificity_failure_preserved": true,
+    "existing_experiment_criteria_unchanged": true,
+    "fresh72_study_status": "HOLD_UNCHANGED",
+    "frozen_denominators_and_resource_limits_preserved": true,
+    "identity_map_route_status": "STOPPED_AT_TESTED_BUDGET",
+    "intermediate_gains_below_target_remain_valid_progress": true,
+    "prior_baselines_failures_and_holds_preserved": true,
+    "x1_status": "COMPLETED_EXPLORATORY_GRAPH_APPLICABILITY__NOT_MRR_ATTAINMENT"
+  },
+  "scientific_execution_performed_for_lock": false,
+  "source_checked_date": "2026-10-30",
+  "status": "ACTIVE_TARGET__ATTAINMENT_NOT_DEMONSTRATED",
+  "target": {
+    "comparison": "EXACT_EQUALITY",
+    "denominator": 1,
+    "display": "1.0000",
+    "numerator": 1,
+    "rounded_display_sufficient": false
+  },
+  "timezone": "America/New_York",
+  "version": "1.0.0"
+}

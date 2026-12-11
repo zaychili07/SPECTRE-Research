@@ -1,0 +1,12 @@
+{
+  "adopted_by": "OWNER_DIRECTED_CHAT_INSTRUCTION",
+  "attainment_claimed": false,
+  "document_id": "PSS-SPECTRE-GOV-MRR25-001",
+  "effective_date": "2026-10-30",
+  "existing_locks_replaced": false,
+  "machine_record_sha256": "96F6E637A65F2BF9FF07282BA78814ED8364C352298D4A49740F2352D5DFE13D",
+  "markdown_sha256": "563FAB838B43D8D7C2EF787D9701B71057A63145B92E33D7F350CA7F7D025277",
+  "target": "EXACT_OFFICIAL_FINAL_MRR_AT_25_EQUALS_1",
+  "version": "1.0.0",
+  "windows_project_installation_claimed": false
+}

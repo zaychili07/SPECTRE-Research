@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "description": "Byte-level identifiers for sources used in HANDOFF_SCOPE.md, RESULTS.md and MATHEMATICS_SOURCE_MAP.md. These identify archived evidence, not newly rerun experiments.",
+  "archive_boundary": "2026-12-02",
+  "transfer_of_control_date": "not established",
+  "sources": [
+    {
+      "id": "S01",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "HANDOFF.md",
+      "sha256": "d253782fa6f86052b69df80063f2b20b952884ebad1c10d3fa57ec5e8377a76a",
+      "bytes": 9149,
+      "role": "Research boundary, retained comparator, R175 results and limits",
+      "published_paths": [
+        "history/handoff/HANDOFF.md"
+      ]
+    },
+    {
+      "id": "S02",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "START_HERE.md",
+      "sha256": "a0dd9e5a194301fba56bacdcd2fe13114e0647aedaf18875f41c897510c34492",
+      "bytes": 4015,
+      "role": "Archive coverage and current-versus-retained checkpoint distinction",
+      "published_paths": [
+        "history/handoff/START_HERE.md"
+      ]
+    },
+    {
+      "id": "S03",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "PROJECT_HISTORY.md",
+      "sha256": "fb1e2e9e306cbd1396e3c43f75fd418dc1d75c8c96b3622016e791836f1ce28a",
+      "bytes": 9334,
+      "role": "Dated study history, cohorts, exposure, results and limits",
+      "published_paths": [
+        "history/handoff/PROJECT_HISTORY.md"
+      ]
+    },
+    {
+      "id": "S04",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "Originals/Foundations-and-other/PSS_SPECTRE_EXTENSIVE_HANDOFF_RCS1_v1.0.0.md",
+      "sha256": "b88714c15d1215866b6102b0b676d21e98f5173a6c4876f3b2005a4c0a7a810b",
+      "bytes": 63845,
+      "role": "October 31 mathematical state; fresh-conversation handoff, not terminal archive boundary",
+      "published_paths": [
+        "history/records/Foundations-and-other/PSS_SPECTRE_EXTENSIVE_HANDOFF_RCS1_v1.0.0.md",
+        "history/releases/objects/b8/b88714c15d1215866b6102b0b676d21e98f5173a6c4876f3b2005a4c0a7a810b.md"
+      ]
+    },
+    {
+      "id": "S05",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "Originals/Foundations-and-other/PSS_SPECTRE_FIRST_LEARNED_LAYER_DESIGN_v0.1.0.json",
+      "sha256": "171948d68346934bfae0465741f778f0463221424441069a43615d2bb3141a76",
+      "bytes": 37110,
+      "role": "November 3 proposal; MIST and DreaMS considered, no checkpoint admitted",
+      "published_paths": [
+        "history/records/Foundations-and-other/PSS_SPECTRE_FIRST_LEARNED_LAYER_DESIGN_v0.1.0.json"
+      ]
+    },
+    {
+      "id": "S06",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "nested_archive": "Historical_workspaces/workspace_sources.zip",
+      "member_path": "sources/later/spectre162/README.md",
+      "sha256": "987aa875ff6e2365d404d961057d2ecd3f6b78ac19d16cbb481efe91f3376b3e",
+      "bytes": 7586,
+      "role": "Executed R162 ICEBERG prediction adapter, simulation coverage and limits",
+      "published_paths": [
+        "research/workspaces/later/spectre162/README.md"
+      ]
+    },
+    {
+      "id": "S07",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "Originals/R166-R175/SPECTRE_R170_ordinary_Enveda.md",
+      "sha256": "4380d3f5c34cfa6f02a7f4d5b95b32f5a4faea5ea33629d7c1e972bb70b2e05a",
+      "bytes": 6537,
+      "role": "Hard-negative research and JESTR precedent",
+      "published_paths": [
+        "history/records/R166-R175/SPECTRE_R170_ordinary_Enveda.md",
+        "history/releases/objects/43/4380d3f5c34cfa6f02a7f4d5b95b32f5a4faea5ea33629d7c1e972bb70b2e05a.md",
+        "research/workspaces/later/spectre170/deliver/SPECTRE_R170_ordinary_Enveda.md"
+      ]
+    },
+    {
+      "id": "S08",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "Originals/Foundations-and-other/SPECTRE_S1.2B_COMPARATIVE_METHOD_MATRIX_v0.1.0.csv",
+      "sha256": "658a842b2a5fb01540af00d545b300ef8ffdfc95708ebe3ee96915a428236eb1",
+      "bytes": 4827,
+      "role": "Reviewed prior art including MIST-CF and JESTR",
+      "published_paths": [
+        "foundations/PSS_SPECTRE_S1.2B_Comparative_Research_Package_v0.1.0.zip/SPECTRE_S1.2B_COMPARATIVE_METHOD_MATRIX_v0.1.0.csv",
+        "history/records/Foundations-and-other/SPECTRE_S1.2B_COMPARATIVE_METHOD_MATRIX_v0.1.0.csv",
+        "history/releases/objects/65/658a842b2a5fb01540af00d545b300ef8ffdfc95708ebe3ee96915a428236eb1.csv"
+      ]
+    },
+    {
+      "id": "S09",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "R175/ranking/README.md",
+      "sha256": "22b93cff91fd5560602da002e5ef921ffc1d068706ff0edfda1d2f7ccb1a3edc",
+      "bytes": 6094,
+      "role": "R175 molecular ranking and peak consistency results",
+      "published_paths": [
+        "research/r175/ranking/README.md"
+      ]
+    },
+    {
+      "id": "S10",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "R175/proposal/README.md",
+      "sha256": "455de4305a381cb2dfd99d81156911523b2bcf1c23155f4af8e58a3e0cfe0138",
+      "bytes": 5840,
+      "role": "Conditional companion-spectrum study and limits",
+      "published_paths": [
+        "research/r175/proposal/README.md"
+      ]
+    },
+    {
+      "id": "S11",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "R175/natural/REPORT.md",
+      "sha256": "c22502386cfe32f356b2205950a0cf461b5bf4bb049f4bd5f5bbfae71af3468a",
+      "bytes": 7001,
+      "role": "Natural-product source-prior studies and exposure",
+      "published_paths": [
+        "research/r175/natural/REPORT.md"
+      ]
+    },
+    {
+      "id": "S12",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "R175/ranking/centers/centers.py",
+      "sha256": "c80db62e9b78c134c5dc2197716f8b43b9c7d1551fc4c321104d1424b2587891",
+      "bytes": 7902,
+      "role": "Bounded mass-coordinate correction and tight-match calculation",
+      "published_paths": [
+        "research/r175/ranking/centers/centers.py"
+      ]
+    },
+    {
+      "id": "S13",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "R175/ranking/centers/intervals.py",
+      "sha256": "0ffdcff645624c7f6a051e65e8563fb29ed0487a6b24af420250e90bf1060039",
+      "bytes": 1995,
+      "role": "Reciprocal-rank changes and clustered uncertainty",
+      "published_paths": [
+        "research/r175/ranking/centers/intervals.py"
+      ]
+    },
+    {
+      "id": "S14",
+      "source_archive": "PSS_SPECTRE_H3_E3_X4_BRANCH_EVIDENCE_CORE_v0.1.0.zip",
+      "archive_sha256": "17a57b9d25b9960ce66b415464084a69a81dfc3e394cbf7f4adc5d45a487e36e",
+      "member_path": "review/src/x4_core.py",
+      "sha256": "c9376068fc52d826b7d40980ea511ffaa908951181a9cc6fcb38b6a8992d7dfe",
+      "bytes": 14449,
+      "recovered_from": "SPECTRE_Master_Archive_2026-12-02.zip::Historical_workspaces/native_archive_sources.zip",
+      "role": "X4 joint witness budgets and Pareto frontier",
+      "published_paths": [
+        "history/releases/objects/c9/c9376068fc52d826b7d40980ea511ffaa908951181a9cc6fcb38b6a8992d7dfe.py"
+      ]
+    },
+    {
+      "id": "S15",
+      "source_archive": "PSS_SPECTRE_RCS1_WINDOWS_RELEASE_v0.1.1.zip",
+      "archive_sha256": "c470ca9725985a9db14652ec513ca4b1a07ae797c59786709231071d581485ba",
+      "member_path": "science/src/rcs1_core.py",
+      "sha256": "dc2ad1400d1b041168121d9150dc3a5012b6adb5bff912f1afc4fbf007a870f1",
+      "bytes": 12670,
+      "recovered_from": "SPECTRE_Master_Archive_2026-12-02.zip::Historical_workspaces/native_archive_sources.zip",
+      "role": "Exact maximum matching, cyclic translation and centered count",
+      "published_paths": [
+        "history/releases/objects/dc/dc2ad1400d1b041168121d9150dc3a5012b6adb5bff912f1afc4fbf007a870f1.py"
+      ]
+    },
+    {
+      "id": "S16",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "R175/proposal/paired_api.py",
+      "sha256": "0aec50c49d24318a23046a29372cf1f24a2d5fbd8aa7f73ace8b758c6e289d4e",
+      "bytes": 7365,
+      "role": "Conditional measured-companion API and fixed mixture",
+      "published_paths": [
+        "research/r175/proposal/paired_api.py"
+      ]
+    },
+    {
+      "id": "S17",
+      "source_archive": "SPECTRE_Master_Archive_2026-12-02.zip",
+      "member_path": "Originals/R139-R165/SPECTRE_R162_protocol.json",
+      "sha256": "6e96e7cbc56cbca841c0684e3dbed41c0f609adc4428a47ca9cf96737ee09ee9",
+      "bytes": 3094,
+      "role": "Optional ICEBERG and GLACIER simulation sources",
+      "published_paths": [
+        "history/records/R139-R165/SPECTRE_R162_protocol.json",
+        "research/workspaces/later/spectre162/deliver/SPECTRE_R162_protocol.json"
+      ]
+    }
+  ]
+}

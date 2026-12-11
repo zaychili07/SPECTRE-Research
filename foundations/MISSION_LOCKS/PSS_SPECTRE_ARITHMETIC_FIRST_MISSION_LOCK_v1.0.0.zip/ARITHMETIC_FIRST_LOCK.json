@@ -1,0 +1,54 @@
+{
+  "authority": "EXPLICIT_OWNER_ADOPTION_IN_THIS_CONVERSATION",
+  "baseline_and_adverse_outcome_preservation_required": true,
+  "carry_forward_into_subsequent_spectre_plans_and_releases": true,
+  "complexity_addition_condition": "DEMONSTRATED_LIMITATION_REQUIRES_THE_EXTENSION",
+  "confidence_status": "DEFERRED",
+  "current_research_state_sha256": "7803895869E687E2683519CF6E4297CC654CB4B3FC319D4BC8CD5EB987D9EA46",
+  "current_work": "EXISTING_X4_ARITHMETIC_AND_RANKING_BREAKDOWN",
+  "document_id": "PSS-SPECTRE-GOV-ARITH-001",
+  "effective_date": "2026-10-30",
+  "extra_owner_attestation_or_permission_step_created": false,
+  "full_declared_evaluation_denominators_required": true,
+  "g_t_proposal_status": "PAUSED",
+  "global_feasibility_ranking_universally_validated": false,
+  "method": "ARITHMETIC_FIRST_CUMULATIVE_GRAPH_RESEARCH",
+  "new_automatic_retry_or_resume_authorized": false,
+  "new_runner_or_test_requirement_created": false,
+  "performance_target": {
+    "attainment_demonstrated": false,
+    "document_id": "PSS-SPECTRE-GOV-MRR25-001",
+    "existing_target_unchanged": true,
+    "official_final_mrr25_exact": {
+      "denominator": 1,
+      "display": "1.0000",
+      "numerator": 1
+    }
+  },
+  "prior_completed_release_bytes_modified": false,
+  "prior_target_machine_record_sha256": "96F6E637A65F2BF9FF07282BA78814ED8364C352298D4A49740F2352D5DFE13D",
+  "project": "PSS-SPECTRE",
+  "research_sequence": [
+    "RETAIN_SUPPORTED_FOUNDATION_WITHIN_OBSERVED_SCOPE",
+    "EXPLAIN_EXISTING_ARITHMETIC",
+    "IDENTIFY_FIRST_DEMONSTRATED_LIMITATION",
+    "MAKE_ONE_JUSTIFIED_MATHEMATICAL_EXTENSION",
+    "COMPARE_WITH_PRESERVED_BASELINE_AND_FULL_SCOPE",
+    "RETAIN_IMPROVEMENTS_HARMS_FAILURES_AND_LIMITATIONS"
+  ],
+  "research_vertex_is_not_automatically_a_measured_spectral_vertex": true,
+  "retained_foundation": [
+    "CANDIDATE_LOCAL_GRAPH_AND_ASSIGNMENT_PROVENANCE",
+    "ACTUAL_SAME_WITNESS_PAIRED_CUT_COSTS",
+    "NO_CROSS_WITNESS_COORDINATE_MINIMUM_SPLICING",
+    "SHARED_MEASURED_VERTEX_COUNTED_ONCE",
+    "BRANCH_REFERENCED_ALTERNATIVE_ASSIGNMENTS",
+    "BUDGET_FEASIBILITY_DISTINCT_FROM_IDENTITY_OR_LIKELIHOOD"
+  ],
+  "scientific_execution_environment": "APPROVED_WINDOWS_PC_WITH_EXPLICIT_VENV_INTERPRETER",
+  "scientific_execution_performed_for_adoption": false,
+  "status": "ACTIVE",
+  "timezone": "America/New_York",
+  "version": "1.0.0",
+  "windows_project_installation_claimed": false
+}

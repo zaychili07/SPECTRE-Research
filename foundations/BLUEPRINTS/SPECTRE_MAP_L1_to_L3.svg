@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1160" viewBox="0 0 1440 1160" role="img" aria-labelledby="map-title map-description">
+  <title id="map-title">SPECTRE research map</title>
+  <desc id="map-description">SPECTRE identifies molecular structures from fragmented mass spectra. X4 and X14 supply graph constraints. Layer 1 measures whole-candidate spectrum compatibility. Layer 3 has measured saved fragment-context differences. Its integration is proposed. Layer 2 is the existing constrained ordering rule. The advancement gates and three remaining ranking problems are shown below.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#122433"/>
+      <stop offset="1" stop-color="#09131e"/>
+    </linearGradient>
+    <linearGradient id="gate" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#19352f"/>
+      <stop offset="1" stop-color="#142a29"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.3" cy="1.3" r="1" fill="#7693a6" opacity=".20"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 10 6 2 10" fill="none" stroke="#9bb7c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-proposed" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 10 6 2 10" fill="none" stroke="#dbb6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; fill: #f4f7fa; }
+      .eyebrow, .section, .status, .tag, .number, .case-id, .metric {
+        font-family: 'Consolas', 'DejaVu Sans Mono', monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 2.5px; fill: #87e1c4; }
+      .hero { font-size: 78px; font-weight: 800; letter-spacing: 4.5px; }
+      .subtitle { font-size: 25px; fill: #cadbe6; }
+      .section { font-size: 14px; font-weight: 700; letter-spacing: 2px; fill: #bdcfdc; }
+      .label { font-size: 15px; fill: #bdcfdc; }
+      .title { font-size: 34px; font-weight: 750; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .body { font-size: 17px; fill: #c9d8e3; }
+      .status, .tag { font-size: 12.5px; font-weight: 700; letter-spacing: .7px; }
+      .number { font-size: 49px; font-weight: 700; }
+      .metric { font-size: 31px; font-weight: 700; }
+      .metric-small { font-size: 25px; font-weight: 700; }
+      .case-id { font-size: 19px; font-weight: 700; fill: #f6cf82; }
+      .case-heading { font-size: 23px; font-weight: 700; }
+      .foot { font-size: 15px; fill: #adbfce; }
+      .teal { fill: #87e1c4; }
+      .blue { fill: #a9ccff; }
+      .violet { fill: #e0c3ff; }
+      .gold { fill: #f6cf82; }
+      .card { fill: #172a39; stroke: #345166; stroke-width: 1.2; }
+      .connector { fill: none; stroke: #9bb7c8; stroke-width: 1.7; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="1160" fill="url(#background)"/>
+  <path d="M0 0h1440v5H0z" fill="#87e1c4"/>
+  <rect x="635" y="26" width="413" height="174" fill="url(#grid)"/>
+
+  <g aria-label="SPECTRE project and mission">
+    <rect x="56" y="50" width="10" height="10" rx="2" fill="#87e1c4"/>
+    <text class="eyebrow" x="80" y="60">PROJECT SIXTH SENSE / RESEARCH MAP</text>
+    <text class="hero" x="53" y="144">SPECTRE</text>
+    <text class="subtitle" x="56" y="181">Molecular identification from fragmented MS/MS</text>
+    <g transform="translate(27 0)" opacity=".6" stroke="#6aa3a9" fill="none" stroke-linecap="round" aria-hidden="true">
+      <path d="M655 174H1035" stroke-width="1"/>
+      <path d="M673 174v-14m25 14v-28m17 28v-10m24 10v-45m25 45v-20m21 20v-67m28 67v-38m25 38v-14m25 14v-53m23 53v-32m20 32v-72m27 72v-27m19 27v-47m28 47v-20m25 20v-34m22 34v-14" stroke-width="2.2"/>
+      <path d="M785 174v-67m121 67v-72" stroke="#87e1c4" stroke-width="2.5"/>
+    </g>
+    <rect x="1083" y="46" width="301" height="147" rx="19" fill="#1a3236" stroke="#3a6962"/>
+    <text class="section teal" x="1110" y="79">MISSION TARGET</text>
+    <text class="number" x="1108" y="138">1.0000</text>
+    <text class="label" x="1111" y="167">MRR@25</text>
+  </g>
+
+  <path d="M56 214H1384" stroke="#375163"/>
+  <text class="section" x="56" y="240">EVIDENCE INPUTS</text>
+
+  <g aria-label="X4 and X14 preserved graph evidence">
+    <rect class="card" x="56" y="258" width="406" height="192" rx="17"/>
+    <path d="M73 259H445" stroke="#87e1c4" stroke-width="2" stroke-linecap="round"/>
+    <text class="section teal" x="80" y="287">01 / GRAPH FOUNDATION</text>
+    <text class="title" x="80" y="329">X4 → X14</text>
+    <text class="body" x="80" y="354">X4 0.621591 · X14 0.714286</text>
+    <text class="body" x="80" y="376">Historical expanded MRR@25</text>
+    <rect x="80" y="408" width="313" height="25" rx="12.5" fill="#203c3a"/>
+    <text class="status teal" x="92" y="425">X4 PRESERVED · X14 FROZEN, UNADOPTED</text>
+  </g>
+
+  <g aria-label="Layer 1 whole-candidate compatibility">
+    <rect class="card" x="517" y="258" width="406" height="192" rx="17"/>
+    <path d="M534 259H906" stroke="#a9ccff" stroke-width="2" stroke-linecap="round"/>
+    <text class="section blue" x="541" y="287">02 / WHOLE CANDIDATE</text>
+    <text class="title" x="541" y="329">Layer 1</text>
+    <text class="body" x="541" y="354">Spectrum–structure compatibility</text>
+    <text class="body" x="541" y="376">MassSpecGym · 7 intact lists</text>
+    <text class="body" x="541" y="398">6 target connectivities · 3 test targets</text>
+    <rect x="541" y="408" width="316" height="25" rx="12.5" fill="#263d58"/>
+    <text class="status blue" x="553" y="425">ENCODING VERIFIED · GAIN UNMEASURED</text>
+  </g>
+
+  <g aria-label="Layer 3 matched fragment context research">
+    <rect x="978" y="258" width="406" height="192" rx="17" fill="#23263c" stroke="#62537e" stroke-width="1.2"/>
+    <path d="M995 259H1367" stroke="#dbb6ff" stroke-width="2" stroke-linecap="round"/>
+    <text class="section violet" x="1002" y="287">03 / MATCHED FRAGMENTS</text>
+    <text class="title" x="1002" y="329">Layer 3</text>
+    <text class="body" x="1002" y="354">OMR1 · Equivalent observable matches</text>
+    <text class="body" x="1002" y="376">SPC · Distinct saved explanations</text>
+    <text class="body" x="1002" y="398">21 of 21 pairs differ in saved context</text>
+    <rect x="1002" y="408" width="323" height="25" rx="12.5" fill="#3b3156"/>
+    <text class="status violet" x="1014" y="425">MASS READOUT DONE · PEAK LINK OPEN</text>
+  </g>
+
+  <g aria-label="Evidence flows toward the existing decision rule">
+    <path class="connector" d="M259 450V473Q259 490 276 490H399Q416 490 416 507V527"/>
+    <path class="connector" d="M720 450V527"/>
+    <path d="M1181 450V473Q1181 490 1164 490H1041Q1024 490 1024 507V527" fill="none" stroke="#dbb6ff" stroke-width="1.7" stroke-dasharray="5 6" marker-end="url(#arrow-proposed)"/>
+    <text class="label" x="278" y="480">Graph constraints</text>
+    <text class="label" x="733" y="493">Candidate scores</text>
+    <text class="label violet" x="1037" y="480">If qualified</text>
+  </g>
+
+  <g aria-label="Layer 2 constrained evidence integration">
+    <rect x="300" y="530" width="840" height="157" rx="20" fill="#1c3042" stroke="#55758b" stroke-width="1.5"/>
+    <text class="section blue" x="329" y="562">EXISTING ORDERING RULE</text>
+    <rect x="848" y="545" width="264" height="28" rx="14" fill="#2a4259"/>
+    <text class="tag blue" x="864" y="564">GRAPH-ONLY READOUT · 18 OF 20</text>
+    <text class="title" x="329" y="608">Layer 2 · Evidence integration</text>
+    <text class="body" x="330" y="639">Eligible candidates reorder within the same saved X14 layer and profile.</text>
+    <text class="body" x="330" y="665">Exact ties keep X14 order. Both p023 graph tasks remain unavailable.</text>
+  </g>
+
+  <path class="connector" d="M720 687V731"/>
+  <text class="label" x="733" y="718">Complete comparison</text>
+
+  <g aria-label="Frozen advancement gate">
+    <rect x="56" y="736" width="1328" height="130" rx="20" fill="url(#gate)" stroke="#517b69" stroke-width="1.3"/>
+    <path d="M485 757V845M929 757V845" stroke="#466457"/>
+    <text class="section teal" x="82" y="768">FROZEN ADVANCEMENT GATE</text>
+    <text class="metric" x="82" y="815">MRR@25 &gt; 5/7</text>
+    <text class="body" x="82" y="841">Expanded candidate pool</text>
+    <text class="section teal" x="511" y="768">ALL 20 GUARDS</text>
+    <text class="metric metric-small" x="511" y="814">RR@25 ≥ max(RR_X4, RR_X14)</text>
+    <text class="body" x="511" y="841">For every query and pool</text>
+    <text class="section teal" x="955" y="768">COMPLETE EVIDENCE</text>
+    <text class="metric metric-small" x="955" y="814">No fallback</text>
+    <text class="body" x="955" y="841">Required evidence and computation</text>
+  </g>
+
+  <text class="section" x="56" y="908">REMAINING RANKING PROBLEMS</text>
+  <path d="M408 903H1384" stroke="#375163"/>
+
+  <g aria-label="p020 opportunity, p011 cross-layer problem, and p014 coverage problem">
+    <rect class="card" x="56" y="928" width="406" height="145" rx="17"/>
+    <text class="case-id" x="80" y="960">p020</text>
+    <text class="case-heading" x="80" y="993">Within-front opportunity</text>
+    <text class="body" x="80" y="1023">Rank 7 → 5 is a reachable policy move.</text>
+    <text class="body" x="80" y="1048">0.720000 if the other guards hold.</text>
+
+    <rect class="card" x="517" y="928" width="406" height="145" rx="17"/>
+    <text class="case-id" x="541" y="960">p011</text>
+    <text class="case-heading" x="541" y="993">Cross-layer blocker</text>
+    <text class="body" x="541" y="1023">33 strict dominators. Its current layer</text>
+    <text class="body" x="541" y="1048">cannot reach the top 25.</text>
+
+    <rect class="card" x="978" y="928" width="406" height="145" rx="17"/>
+    <text class="case-id" x="1002" y="960">p014</text>
+    <text class="case-heading" x="1002" y="993">Candidate coverage</text>
+    <text class="body" x="1002" y="1023">Correct structure absent from the pool.</text>
+    <text class="body" x="1002" y="1048">Frozen expanded ceiling 0.9000.</text>
+  </g>
+
+  <path d="M56 1100H1384" stroke="#375163"/>
+  <text class="foot" x="56" y="1129">Preserved experiments · RCS1, ACR1 and HR1-filtered ACR1 scored below X4. OMR1 and SPC are closed diagnostics.</text>
+  <text class="foot" x="1384" y="1129" text-anchor="end">SPECTRE / 01</text>
+</svg>

@@ -1,0 +1,142 @@
+{
+  "active_question": "BREAK_DOWN_EXISTING_X4_ARITHMETIC_AND_LOCATE_UNSUPPORTED_FEASIBILITY_TO_RANKING_ASSUMPTION",
+  "confidence_status": "DEFERRED",
+  "effective_date": "2026-10-30",
+  "expanded_minus_original_primary": {
+    "comparison": "EXPANDED_X4_MINUS_ORIGINAL_X4",
+    "delta_mrr25": {
+      "denominator": 880,
+      "numerator": -69,
+      "value": -0.07840909090909091
+    },
+    "exact_sign": "NEGATIVE",
+    "harmed_queries": 1,
+    "hypothesis_supported": false,
+    "improved_queries": 1,
+    "original_x4_mrr25": {
+      "denominator": 10,
+      "numerator": 7,
+      "value": 0.7
+    },
+    "tied_queries": 8
+  },
+  "expanded_old_rank_one_guardrail": {
+    "cases": [
+      {
+        "case_id": "p2_000",
+        "expanded_x4_rank": 11,
+        "original_x4_rank": 1,
+        "rank_one_preserved": false
+      },
+      {
+        "case_id": "p2_013",
+        "expanded_x4_rank": 1,
+        "original_x4_rank": 1,
+        "rank_one_preserved": true
+      },
+      {
+        "case_id": "p2_015",
+        "expanded_x4_rank": 1,
+        "original_x4_rank": 1,
+        "rank_one_preserved": true
+      },
+      {
+        "case_id": "p2_018",
+        "expanded_x4_rank": 1,
+        "original_x4_rank": 1,
+        "rank_one_preserved": true
+      },
+      {
+        "case_id": "p2_019",
+        "expanded_x4_rank": 1,
+        "original_x4_rank": 1,
+        "rank_one_preserved": true
+      },
+      {
+        "case_id": "p2_022",
+        "expanded_x4_rank": 1,
+        "original_x4_rank": 1,
+        "rank_one_preserved": true
+      },
+      {
+        "case_id": "p2_023",
+        "expanded_x4_rank": 1,
+        "original_x4_rank": 1,
+        "rank_one_preserved": true
+      }
+    ],
+    "harmed_queries": 1,
+    "original_correct_query_denominator": 7,
+    "passed": false,
+    "rank_one_preserved_queries": 6
+  },
+  "expanded_x4_metrics": {
+    "mrr25": {
+      "denominator": 880,
+      "numerator": 547,
+      "value": 0.6215909090909091
+    },
+    "query_denominator": 10,
+    "reciprocal_rank_sum": {
+      "denominator": 88,
+      "numerator": 547,
+      "value": 6.215909090909091
+    }
+  },
+  "fresh72_status": "HOLD_UNCHANGED",
+  "g_t_coordinate_proposal_status": "PAUSED_BY_OWNER_ARITHMETIC_FIRST_DIRECTION",
+  "metric_records_copied_without_recomputation": true,
+  "new_scientific_execution_performed": false,
+  "original_x4_metrics": {
+    "mrr25": {
+      "denominator": 10,
+      "numerator": 7,
+      "value": 0.7
+    },
+    "query_denominator": 10,
+    "reciprocal_rank_sum": {
+      "denominator": 1,
+      "numerator": 7,
+      "value": 7.0
+    }
+  },
+  "prior_stop_evidence_preserved": true,
+  "project": "PSS-SPECTRE",
+  "query_denominator": 10,
+  "scope": "PREVIOUSLY_EXPOSED_RETROSPECTIVE_DEV__NOT_OFFICIAL_MOLECULE_EVALUATION",
+  "timezone": "America/New_York",
+  "x11r1": {
+    "anatomy_freeze": {
+      "before_source_correct_label_join": true,
+      "branch_count": 936,
+      "candidate_count": 468,
+      "filename": "LOCAL_X11_WITNESS_ANATOMY_FREEZE_DO_NOT_UPLOAD.json",
+      "labels_passed_to_anatomy_core": false,
+      "query_count": 10,
+      "sha256": "8B14CFE41D30F7C50AE04A3747F4B8E122641E925352C73624B29F74A1126343",
+      "witness_count": 491
+    },
+    "audited_candidates": 468,
+    "frontier_certificates_verified": 253,
+    "mrr_computed": false,
+    "private_bytes_independently_available_here": false,
+    "ranking_computed": false,
+    "reported_source_integrity_verified": true,
+    "return_sha256": "F9D8D10BD0F8F60012E82846B9EC76A1DC3896543C2FDF19B8D80125A09E6E78",
+    "run_id": "SPECTRE_H3_E3_X11R1_20261031T010739Z_63bd6ba6",
+    "saved_witnesses": 491
+  },
+  "x5_minus_x4_primary": {
+    "comparison": "X5_PARETO_MINUS_X4_PARETO",
+    "delta_mrr25": {
+      "denominator": 15,
+      "numerator": -1,
+      "value": -0.06666666666666667
+    },
+    "exact_sign": "NEGATIVE",
+    "harmed_queries": 1,
+    "hypothesis_supported": false,
+    "improved_queries": 0,
+    "tied_queries": 9
+  }
+}
