@@ -1139,3 +1139,4 @@ There are already signs the competition is evolving quickly — training data we
 I also surfaced the GitHub connector for you. Once you connect it, it will be useful for directly inspecting repository licenses, release assets, dependency files, and model provenance during our legal/software audits instead of relying only on web snapshots.
 
 And once this new thread is running, I can monitor the CASMI host announcements for rule changes, data revisions, licensing clarifications, or submission-policy changes and alert you when something material changes.
+

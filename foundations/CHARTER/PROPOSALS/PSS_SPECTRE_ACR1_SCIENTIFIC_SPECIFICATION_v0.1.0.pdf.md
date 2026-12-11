@@ -527,3 +527,4 @@ validation of the cyclic correction.
 This specification incorporates the user's approved provenance, witness-selection, centering, and falsifier
 corrections. The shared-endpoint role, tagged-union family, complete-empty convention, and pooled
 diagnostic are explicit v0.1.0 proposal choices. No scientific result or execution authority is established.
+

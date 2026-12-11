@@ -589,3 +589,4 @@ NIST, Raunak, Kuhn, Kacker, and Lei, "Ensuring Reliability Through Combinatorial
 NIST, Recommended Minimum Standard for Vendor or Developer Verification of Code: black-box negative tests, input-boundary tests, input combinations, and tests derived from previous bugs.
 
 NASA NPR 8621.1D, Mishap Investigation Process: structured analysis, causal relationships, evidence preservation, and fact-supported findings are comparator practices under the PSS External Evidence Challenge Rule.
+

@@ -381,3 +381,4 @@ NOT AUTHORIZED
 Current disposition
 
 Blueprint v0.2 is the active SPECTRE architecture hypothesis. It replaces the linear-stack topology as the preferred research direction while preserving the earlier layer responsibilities as provisional scientific functions. It is intentionally extensible and may change whenever evidence demonstrates that a richer or simpler structure is scientifically justified.
+

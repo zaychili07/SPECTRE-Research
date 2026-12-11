@@ -141,3 +141,4 @@ Internal sources establish SPECTRE obligations and the prior state; external sou
 [E3] JCGM 100:2008, §3 and Annex F.2.2: measurement uncertainty, digital resolution and finite-precision effects. ISO-hosted official HTML: https://www.iso.org/sites/JCGM/GUM-JCGM100.htm
 
 [E4] Python 3.14, decimal: representation, precision, rounding and signals. https://docs.python.org/3.14/library/decimal.html
+

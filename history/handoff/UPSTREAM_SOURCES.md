@@ -7,3 +7,4 @@
 - Electrospray mass spectrometry and fragmentation of N-linked carbohydrates derivatized at the reducing terminus. 2000. The article examined several reducing-end labels, including aminobenzoic acid esters. https://pubmed.ncbi.nlm.nih.gov/11014452/
 - SwissLipids and LipidBlast provide precedent for evaluating finite combinatorial lipid structures. The R149B rules and data are produced by SPECTRE. https://academic.oup.com/bioinformatics/article/31/17/2860/183669 and https://pmc.ncbi.nlm.nih.gov/articles/PMC3731409/
 - Public measured training spectra and the organizer equivalence implementation originate in the Enveda CASMI 2026 competition. R148 and R146 source attributions and the original public catalog download links are included. https://www.kaggle.com/competitions/enveda-casmi26-molecule-id-mass-spectra
+

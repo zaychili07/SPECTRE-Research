@@ -83,3 +83,4 @@ No directional winner is assumed. Neither hypothesis is confirmed by current lit
 ## 8. Source documents
 
 Refer to `SPECTRE_S1.2B_SOURCE_REGISTER_v0.1.0.csv` and the companion DOCX. The source register distinguishes direct MS/MS prior art from adjacent multimodal evidence and inaccessible full-method descriptions.
+

@@ -41,3 +41,4 @@ Graph applicability, path support, formula consistency, atom-subset consistency,
 Carry this target into subsequent SPECTRE research plans and releases while preserving existing scientific and operational locks. The next shared-assignment diagnostic continues to investigate the mathematical basis for candidate discrimination. Weighting or ranking changes still require their own justified implementation and evaluation.
 
 This document adds the owner-directed performance goal. It does not retrospectively rewrite frozen results or claim that any experiment or official score has met the goal. A revision of the standing target requires a new explicit owner instruction and a versioned record.
+

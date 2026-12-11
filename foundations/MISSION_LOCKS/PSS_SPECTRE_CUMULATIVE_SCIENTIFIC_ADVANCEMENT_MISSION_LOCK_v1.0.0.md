@@ -95,3 +95,4 @@ If a proposed step does not clearly connect a parent result to a valuable new me
 - National Academies, computational methods, code, data, and environment reporting: https://www.nationalacademies.org/read/25303/chapter/7
 - Center for Open Science, connected research planning, deviations, and results: https://www.cos.io/lifecycle-open-science
 - Center for Open Science, preregistration and planned-versus-exploratory work: https://www.cos.io/initiatives/prereg
+

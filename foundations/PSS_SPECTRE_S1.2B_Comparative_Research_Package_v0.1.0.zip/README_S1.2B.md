@@ -20,3 +20,4 @@ S1.2B maps validated prior art, isolates falsifiable gaps, and drafts a controll
 - `D:\PSS-SPECTRE\environment\` ← manifest copied for local reconciliation (optional)
 
 **Frozen raw data authority stays at** `D:\CASMI\data\raw\kaggle\2026-09-27`. Do not move, rename, or mutate the source dataset for the research package.
+

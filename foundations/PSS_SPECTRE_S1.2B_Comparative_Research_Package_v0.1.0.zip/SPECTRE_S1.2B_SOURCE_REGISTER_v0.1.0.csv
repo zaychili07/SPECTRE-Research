@@ -17,3 +17,4 @@ S15,Structure-Spectrum Fidelity,2026,10.1021/acs.analchem.6c04898,https://pubs.a
 S16,Enveda CASMI 2026 competition overview,2026,,https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview,Official competition,"MRR@25, connectivity scoring, 9-hour offline notebook submission."
 S17,Enveda CASMI 2026 dataset specification,2026,,https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data,Official competition,"Molecule-level spectra, three hidden novelty classes, visible test is training-derived placeholder."
 S18,SIRIUS project distribution terms,2026,,https://github.com/sirius-ms/sirius/blob/stable/README.md,Official project README,Project notice restricts commercial redistribution and academic web services; asset adoption HOLD.
+

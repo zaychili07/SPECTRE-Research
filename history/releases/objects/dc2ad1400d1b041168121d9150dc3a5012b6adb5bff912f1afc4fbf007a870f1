@@ -1,0 +1,318 @@
+"""Exact RCS1 observations, cyclic controls, and maximum matching.
+
+SOURCE REVIEW ONLY: no science or tests have been executed in the assistant
+environment.  This module performs no work at import and has no launcher.  Its
+caller owns source/input admission, Windows authority, capture closure, both
+pool orders, truth separation, fallback, and the outer resource contract.
+"""
+from __future__ import annotations
+
+from bisect import bisect_left
+from dataclasses import dataclass
+from decimal import Decimal
+from math import isfinite
+from typing import Callable, Sequence
+
+from rcs1_errors import IntegrityError, OperationalStop, ScientificIncomplete
+from rcs1_support import SupportAlphabet, THEORETICAL_SCALE
+
+
+def _noop() -> None:
+    return None
+
+
+def _need(condition: bool, code: str) -> None:
+    if not condition:
+        raise IntegrityError("RCS1_CORE_" + code)
+
+
+@dataclass(frozen=True)
+class PeakInput:
+    peak_id: int  # original nonnegative source-array index, never a new pN index
+    mz: int | float
+
+
+@dataclass(frozen=True)
+class AdmittedPeak:
+    peak_id: int
+    decimal_text: str
+    scaled_mass: int
+
+
+@dataclass(frozen=True)
+class QueryObservations:
+    precursor_decimal_text: str
+    precursor_scaled: int
+    scale_exponent: int
+    scale: int
+    L: int
+    all_retained_peaks: tuple[AdmittedPeak, ...]
+    peaks: tuple[AdmittedPeak, ...]
+    excluded_peak_ids: tuple[int, ...]
+    outside_peak_ids: tuple[int, ...]
+
+    @property
+    def precursor_text(self) -> str:
+        return self.precursor_decimal_text
+
+
+@dataclass(frozen=True)
+class MatchPair:
+    peak_id: int
+    mass_node_index: int
+
+
+@dataclass(frozen=True)
+class ShiftMatching:
+    shift: int
+    count: int
+    pairs: tuple[MatchPair, ...]
+
+    @property
+    def d(self) -> int:
+        return self.shift
+
+
+@dataclass(frozen=True)
+class ScoreResult:
+    n0: int
+    B: int  # exact SUM of all matching counts, including d=0
+    Z: int
+    L: int
+    trace_count: int
+
+
+def _admitted_decimal(value: int | float, label: str) -> Decimal:
+    """Preserve inherited Decimal(str(parsed finite int/float)) semantics."""
+    _need(type(value) in (int, float), label + "_TYPE")
+    try:
+        finite = isfinite(value)
+    except (OverflowError, TypeError, ValueError) as exc:
+        raise IntegrityError("RCS1_CORE_" + label + "_NOT_FINITE") from exc
+    _need(finite and value > 0, label + "_NOT_POSITIVE_FINITE")
+    admitted = Decimal(str(value))
+    _need(admitted.is_finite() and admitted > 0, label + "_DECIMAL_ADMISSION")
+    return admitted
+
+
+def _at_scale(value: Decimal, exponent: int) -> int:
+    """Use coefficient/exponent integers, never rounded Decimal arithmetic."""
+    parts = value.as_tuple()
+    coefficient = 0
+    for digit in parts.digits:
+        coefficient = coefficient * 10 + digit
+    power = exponent + parts.exponent
+    _need(power >= 0, "LOSSY_COMMON_SCALE")
+    scaled = coefficient * (10 ** power)
+    return -scaled if parts.sign else scaled
+
+
+def admit_observations(*, precursor_value: int | float,
+                       retained: Sequence[PeakInput],
+                       excluded_endpoint_ids: Sequence[int],
+                       checkpoint: Callable[[], None] = _noop) -> QueryObservations:
+    """Preserve cached membership/IDs, remove anchors, apply the common interval.
+
+    The production adapter separately authenticates the inherited 157..1159
+    precursor bound.  This arithmetic interface requires L>=2 so constructed
+    qualification examples can exercise small complete cyclic groups.
+    """
+    _need(callable(checkpoint), "CHECKPOINT_NOT_CALLABLE")
+    checkpoint()
+    _need(isinstance(retained, (list, tuple)) and 1 <= len(retained) <= 32,
+          "RETAINED_ARRAY_SCOPE")
+    _need(isinstance(excluded_endpoint_ids, (list, tuple)), "ENDPOINT_ARRAY_TYPE")
+    precursor = _admitted_decimal(precursor_value, "PRECURSOR")
+    L = int(precursor) - 1  # positive admitted precursor: integer truncation is floor
+    _need(L >= 2, "CONTROL_INTERVAL_TOO_SMALL")
+    admitted = []
+    seen_ids = set()
+    for peak in retained:
+        checkpoint()
+        _need(isinstance(peak, PeakInput) and type(peak.peak_id) is int and
+              peak.peak_id >= 0, "ORIGINAL_PEAK_ID")
+        _need(peak.peak_id not in seen_ids, "DUPLICATE_OR_CONFLICTING_PEAK_ID")
+        seen_ids.add(peak.peak_id)
+        admitted.append((peak.peak_id, _admitted_decimal(peak.mz, "OBSERVATION")))
+    excluded = set()
+    for peak_id in excluded_endpoint_ids:
+        checkpoint()
+        _need(type(peak_id) is int and peak_id >= 0 and peak_id in seen_ids,
+              "ENDPOINT_ID_CORRESPONDENCE")
+        excluded.add(peak_id)  # the original two relationships can share endpoints
+    exponent = max([16, -precursor.as_tuple().exponent] +
+                   [-value.as_tuple().exponent for _, value in admitted])
+    scale = 10 ** exponent
+    all_retained = tuple(AdmittedPeak(peak_id, str(value), _at_scale(value, exponent))
+                         for peak_id, value in admitted)
+    residual = []
+    excluded_ids = []
+    outside_ids = []
+    for peak in all_retained:
+        checkpoint()
+        if peak.peak_id in excluded:
+            excluded_ids.append(peak.peak_id)
+        elif scale <= peak.scaled_mass < (L + 1) * scale:
+            residual.append(peak)
+        else:
+            outside_ids.append(peak.peak_id)
+    checkpoint()
+    return QueryObservations(
+        precursor_decimal_text=str(precursor),
+        precursor_scaled=_at_scale(precursor, exponent), scale_exponent=exponent,
+        scale=scale, L=L, all_retained_peaks=all_retained, peaks=tuple(residual),
+        excluded_peak_ids=tuple(excluded_ids), outside_peak_ids=tuple(outside_ids),
+    )
+
+
+def translate_mass(mass: int, shift: int, *, scale: int, L: int) -> int:
+    """Exact cyclic translation; arbitrary integer shifts support group checks."""
+    _need(type(mass) is int and type(shift) is int and type(scale) is int and
+          scale > 0 and type(L) is int and L >= 2, "CYCLIC_ARGUMENTS")
+    _need(scale <= mass < (L + 1) * scale, "CYCLIC_INPUT_INTERVAL")
+    return scale + ((mass - scale + shift * scale) % (L * scale))
+
+
+def _match_sorted(sorted_observations: Sequence[tuple[int, int]],
+                  mass_keys: Sequence[int], tolerance: int,
+                  checkpoint: Callable[[], None]) -> tuple[MatchPair, ...]:
+    """Trusted sorted reduction; each mass node has unit capacity.
+
+    Bisect skips nodes that are too small for this and every later observation.
+    It does not change the smallest-compatible-pair exchange rule.
+    """
+    next_node = 0
+    pairs = []
+    for peak_id, mass in sorted_observations:
+        checkpoint()
+        index = bisect_left(mass_keys, mass - tolerance, lo=next_node)
+        if index == len(mass_keys):
+            break
+        if mass_keys[index] <= mass + tolerance:
+            pairs.append(MatchPair(peak_id, index))
+            next_node = index + 1
+        else:
+            next_node = index
+    checkpoint()
+    return tuple(pairs)
+
+
+def maximum_matching(observations: Sequence[tuple[int, int]],
+                     mass_keys: Sequence[int], *, tolerance: int,
+                     checkpoint: Callable[[], None] = _noop) -> tuple[MatchPair, ...]:
+    """A deterministic maximum cardinality, not a minimum-error assignment.
+
+    Observation items are (original_peak_id, exact scaled mass).  The theoretical
+    masses must be strictly increasing after exact-equality node grouping.
+    Signed integer masses are accepted here for constructed arithmetic checks;
+    production admission and support construction apply their positive domains.
+    """
+    _need(callable(checkpoint), "CHECKPOINT_NOT_CALLABLE")
+    _need(type(tolerance) is int and tolerance >= 0, "MATCH_TOLERANCE")
+    _need(isinstance(observations, (list, tuple)) and
+          isinstance(mass_keys, (list, tuple)), "MATCH_ARRAY_TYPES")
+    seen = set()
+    prepared = []
+    for item in observations:
+        checkpoint()
+        _need(type(item) in (tuple, list) and len(item) == 2 and
+              type(item[0]) is int and item[0] >= 0 and type(item[1]) is int,
+              "MATCH_OBSERVATION")
+        peak_id, mass = item
+        _need(peak_id not in seen, "MATCH_DUPLICATE_PEAK_ID")
+        seen.add(peak_id)
+        prepared.append((peak_id, mass))
+    previous = None
+    for mass in mass_keys:
+        checkpoint()
+        _need(type(mass) is int and (previous is None or previous < mass),
+              "MATCH_MASS_NODE_IDENTITY_OR_ORDER")
+        previous = mass
+    prepared.sort(key=lambda item: (item[1], item[0]))
+    return _match_sorted(prepared, mass_keys, tolerance, checkpoint)
+
+
+def _score_inputs(observations: QueryObservations, support: SupportAlphabet,
+                  checkpoint: Callable[[], None]) -> tuple[int, ...]:
+    _need(isinstance(observations, QueryObservations), "QUERY_OBSERVATIONS_TYPE")
+    _need(type(observations.scale_exponent) is int and observations.scale_exponent >= 16 and
+          type(observations.scale) is int and
+          observations.scale == 10 ** observations.scale_exponent and
+          type(observations.L) is int and observations.L >= 2,
+          "QUERY_NUMERIC_INVARIANTS")
+    _need(isinstance(support, SupportAlphabet), "SUPPORT_TYPE")
+    if support.complete is not True:
+        raise ScientificIncomplete("RCS1_CORE_INCOMPLETE_SUPPORT")
+    _need(support.theoretical_scale == THEORETICAL_SCALE,
+          "THEORETICAL_SCALE_DRIFT")
+    _need(type(observations.peaks) is tuple and len(observations.peaks) <= 32,
+          "RESIDUAL_ARRAY_SCOPE")
+    seen = set()
+    for peak in observations.peaks:
+        checkpoint()
+        _need(isinstance(peak, AdmittedPeak) and type(peak.peak_id) is int and
+              peak.peak_id >= 0 and peak.peak_id not in seen and
+              type(peak.scaled_mass) is int and
+              observations.scale <= peak.scaled_mass <
+              (observations.L + 1) * observations.scale,
+              "RESIDUAL_ID_OR_INTERVAL")
+        seen.add(peak.peak_id)
+    if not observations.peaks:
+        raise ScientificIncomplete("RCS1_CORE_NO_RESIDUAL_OBSERVATIONS")
+    factor = observations.scale // THEORETICAL_SCALE
+    mass_keys = []
+    previous = None
+    for node in support.mass_nodes:
+        checkpoint()
+        mass = node.mass_key
+        _need(type(mass) is int and mass > 0 and
+              (previous is None or previous < mass), "SUPPORT_MASS_NODE_IDENTITY_OR_ORDER")
+        mass_keys.append(mass * factor)
+        previous = mass
+    _need(support.counters.mass_nodes == len(mass_keys), "SUPPORT_COUNTER_DRIFT")
+    return tuple(mass_keys)
+
+
+def score_support(observations: QueryObservations, support: SupportAlphabet, *,
+                  emit_shift: Callable[[ShiftMatching], None],
+                  checkpoint: Callable[[], None] = _noop) -> ScoreResult:
+    """Match every phase and stream every chosen assignment before returning.
+
+    Any scientific incompleteness, checkpoint failure, or capture failure aborts
+    without a ScoreResult.  The outer worker must still close durable capture
+    before treating this mathematical result as a completed candidate record.
+    No ranking or correctness label enters this function.
+    """
+    _need(callable(checkpoint) and callable(emit_shift), "CALLBACK_NOT_CALLABLE")
+    checkpoint()
+    mass_keys = _score_inputs(observations, support, checkpoint)
+    tolerance = observations.scale // 100  # exact inherited 0.01
+    total = 0
+    observed_count = None
+    trace_count = 0
+    for shift in range(observations.L):
+        checkpoint()
+        translated = [(peak.peak_id, translate_mass(
+            peak.scaled_mass, shift, scale=observations.scale, L=observations.L))
+            for peak in observations.peaks]
+        translated.sort(key=lambda item: (item[1], item[0]))
+        pairs = _match_sorted(translated, mass_keys, tolerance, checkpoint)
+        count = len(pairs)
+        if shift == 0:
+            observed_count = count
+        total += count
+        trace = ShiftMatching(shift, count, pairs)
+        try:
+            emit_shift(trace)
+        except (IntegrityError, OperationalStop):
+            raise
+        except Exception as exc:
+            raise OperationalStop("RCS1_CORE_SHIFT_CAPTURE_FAILED") from exc
+        trace_count += 1
+    checkpoint()
+    _need(observed_count is not None and trace_count == observations.L,
+          "INCOMPLETE_CONTROL_ORBIT")
+    score = observations.L * observed_count - total
+    bound = (observations.L - 1) * len(observations.peaks)
+    _need(-bound <= score <= bound, "SCORE_BOUND_INVARIANT")
+    return ScoreResult(observed_count, total, score, observations.L, trace_count)

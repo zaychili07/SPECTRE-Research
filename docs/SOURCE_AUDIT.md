@@ -75,3 +75,4 @@ The adjacent `setup/uploaded.json` is only a service upload receipt with origina
 | `sources/historical/r48pilot/setup/uploaded.json` | `bdfc4f9d83e930319205f659f489e827f2e56d92c836f3c7f4f1bf2faacf6af4` | 1,858 |
 
 A follow-up search for the helper class names and distinctive provider constants across workspace text/code and all 7,477 native objects found only these three implementations. There are no native object aliases for the four excluded files. `provider_tooling_exclusions.json` provides exact paths and hashes; those entries have also been appended to `publication_exclusions.json`. No credentials were printed or code executed.
+

@@ -1,7 +1,5 @@
 # SPECTRE
 
-> **Publication in progress:** the research documentation and early foundations are committed. The full curated source/results bundles, restoration tools, and model-license catalog are being uploaded. Links into those sections may be incomplete until the publication status is updated.
-
 ## Molecular structure identification from tandem mass spectra
 
 **Original research, mathematics, source code, and experimental results.**
@@ -53,7 +51,7 @@ These outcomes use different cohorts and endpoints. They should be read with the
 
 ## What is included
 
-The repository contains the recovered historical workspaces, the R175 source and small fitted project models, standalone research records and figures, early design documents, and selected source members from **481 historical release archives**. Those older releases contain **14,105 source paths**, stored as **7,477 distinct content objects** with a restoration index. Two additional release records have no selected source members. [Coverage details](provenance/README.md).
+The [curated archives](archives/README.md) contain **11,727 files**: recovered historical workspaces, R175 source and four small fitted project models, standalone research records and figures, early design documents, and selected source members from **481 historical release archives**. Key R175 and R168 code and the sources cited by the research summaries are also directly browsable in this repository. Those older releases contain **14,105 source paths**, stored as **7,477 distinct content objects** with a restoration index. Two additional original release records had no selected source members and are omitted from the public restoration catalog. [Coverage details](provenance/README.md).
 
 Large standalone result receipts are losslessly compressed where needed. Historical source is preserved rather than rewritten into a new pipeline. Account-specific archive links are replaced with traceable placeholders; source and published SHA-256 values record that transformation.
 
@@ -61,12 +59,13 @@ Large standalone result receipts are losslessly compressed where needed. Histori
 
 ## Inspect the archive locally
 
-The publication utilities require only Python's standard library. They do not import or run scientific models.
+The publication utilities require only Python's standard library. They automatically reconstruct the checksummed archive ZIPs from the small binary parts stored in the repository; no manual concatenation is required. They do not import or run scientific models.
 
 ```bash
 git clone https://github.com/zaychili07/SPECTRE-Research.git
 cd SPECTRE-Research
 python tools/verify_release.py
+python tools/unpack_archives.py list
 python tools/restore_release.py list RCS1
 ```
 
@@ -76,6 +75,12 @@ Restore an exact release name or a unique archive-hash prefix into a new directo
 python tools/restore_release.py extract "PSS_SPECTRE_RCS1_WINDOWS_RELEASE_v0.1.1.zip" restored/rcs1
 ```
 
+To unpack the complete curated source collection into a new directory:
+
+```bash
+python tools/unpack_archives.py extract all restored/full-source
+```
+
 The restoration recovers the selected public source files. Full experimental replay additionally requires each study's source datasets, candidate catalogs, fitted dependencies, pinned software environment, and original split records. See [reproducibility](docs/REPRODUCIBILITY.md) before attempting a historical runtime.
 
 ## Attribution
@@ -83,3 +88,4 @@ The restoration recovers the selected public source files. Full experimental rep
 Project owner: **Isaiah Washington** — [zaychili07](https://github.com/zaychili07).
 
 For external methods, cite the original researchers using [citations.bib](citations.bib) and the [model-credit guide](docs/THIRD_PARTY_MODELS.md). Recovered third-party chemistry scorers retain their embedded notices and are identified in [vendored components](docs/VENDORED_COMPONENTS.md). See [RIGHTS.md](RIGHTS.md) for the distinction between publication, authorship, and applicable licenses.
+

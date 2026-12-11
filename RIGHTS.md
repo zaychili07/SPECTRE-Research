@@ -9,3 +9,4 @@ This source edition does not assign a new blanket software license to the origin
 See [the model credits](docs/THIRD_PARTY_MODELS.md), [the model catalog](integrations/models.json), and the retained notices under [licenses](licenses/). The source and asset licenses of an upstream project are tracked separately. The catalog contains external models and prior art; it does not claim that every listed model was run before the archive boundary.
 
 AS355 and other competitors' later public-notebook implementations are outside this release. Their scores are not presented as SPECTRE's original results.
+

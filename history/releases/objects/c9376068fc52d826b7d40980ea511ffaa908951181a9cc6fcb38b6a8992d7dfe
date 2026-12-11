@@ -1,0 +1,255 @@
+"""X4 branch-conditioned evidence representation over frozen saved relations.
+
+There is no new E0/path search, graph isomorphism, mass matching, source read,
+candidate selection, probability, weight or ranking operation here. Each branch
+keeps its original paired nested witnesses and may use a different assignment
+at a shared measured vertex. Vertex hypotheses are alternatives, not votes.
+
+The new two-axis response filters those SAME witnesses by the middle fragment's
+global boundary cuts and the child's cuts inside that middle fragment. E0's
+separate child-global-boundary ceiling of two stays fixed. These responses are
+not equivalent to changing a global C1 cut constant and are not bond energies.
+"""
+from __future__ import annotations
+
+from x3_core import (_candidate, _retained_evidence, _expected_x2, _same_json,
+                     _plain, _need, _tick)
+
+
+STAGE = 'SPECTRE_H3_E3_X4_BRANCH_CONDITIONED_BUDGET_EVIDENCE'
+BUDGET_GRID = ((1, 1), (1, 2), (2, 1), (2, 2))
+BUDGET_AXES = ('middle_global_boundary_cuts', 'child_within_middle_transition_cuts')
+FIXED_CHILD_GLOBAL_BOUNDARY_CUT_CEILING = 2
+
+
+def _joint_costs(cost_pairs):
+    _need(type(cost_pairs) in (list, tuple, set, frozenset), 'X4_COST_PAIR_COLLECTION')
+    costs = set()
+    for pair in cost_pairs:
+        _need(type(pair) in (list, tuple) and len(pair) == 2 and
+              all(type(value) is int and 1 <= value <= 2 for value in pair), 'X4_JOINT_COST_PAIR')
+        costs.add(tuple(pair))
+    return costs
+
+
+def pareto_frontier(cost_pairs):
+    """Nondominated joint pairs, never independently spliced coordinate minima."""
+    costs = _joint_costs(cost_pairs)
+    return [list(point) for point in sorted(costs)
+            if not any(other != point and other[0] <= point[0] and other[1] <= point[1]
+                       for other in costs)]
+
+
+def budget_response(cost_pairs):
+    """Four existence decisions over complete retained joint pairs.
+
+    An empty complete relation returns four false cells. Unknown relations must
+    be represented by the caller as null cells, not passed as an empty set.
+    """
+    costs = _joint_costs(cost_pairs)
+    return [any(cost[0] <= root and cost[1] <= inner for cost in costs)
+            for root, inner in BUDGET_GRID]
+
+
+def _profile(value):
+    _need(type(value) is dict and type(value.get('budget_profile')) is list and
+          len(value['budget_profile']) == 8 and
+          all(cell is None or type(cell) is bool for cell in value['budget_profile']),
+          'X4_ORDERED_BUDGET_PROFILE')
+    if 'budget_grid' in value:
+        _need(_same_json(value['budget_grid'], BUDGET_GRID), 'X4_BUDGET_GRID_DRIFT')
+    return value['budget_profile']
+
+
+def compare_profiles(left_public, right_public):
+    """Descriptive inclusion of the eight ordered branch-budget cells.
+
+    Greater budget feasibility means a superset of admitted budget points. It
+    is not a correctness preference, chemical likelihood, score or ranking.
+    The worker restricts its scientific comparisons to the frozen declared
+    same-formula/support strata. A guarded cell yields UNKNOWN here.
+    """
+    left, right = _profile(left_public), _profile(right_public)
+    if any(cell is None for cell in left + right):
+        return 'UNKNOWN'
+    left_superset = all(not b or a for a, b in zip(left, right))
+    right_superset = all(not a or b for a, b in zip(left, right))
+    if left_superset and right_superset:
+        return 'EQUAL'
+    if left_superset:
+        return 'LEFT_HAS_GREATER_BUDGET_FEASIBILITY'
+    if right_superset:
+        return 'RIGHT_HAS_GREATER_BUDGET_FEASIBILITY'
+    return 'INCOMPARABLE'
+
+
+def _assignment(candidate, mask, formula):
+    ids = tuple(sorted(atom.atom_id for index, atom in enumerate(candidate.atoms)
+                       if mask & (1 << index)))
+    return (formula.C, formula.H, formula.N, formula.O), ids
+
+
+def _bond_sets(candidate, middle_ids, child_ids):
+    middle, child = set(middle_ids), set(child_ids)
+    root_boundary, inner_transition, child_global = [], [], []
+    for bond in candidate.bonds:
+        a, b = sorted((bond.source_id, bond.target_id))
+        record = (a, b, bond.kind)
+        if (a in middle) != (b in middle):
+            root_boundary.append(record)
+        if a in middle and b in middle and ((a in child) != (b in child)):
+            inner_transition.append(record)
+        if (a in child) != (b in child):
+            child_global.append(record)
+    _need(1 <= len(root_boundary) <= 2 and 1 <= len(inner_transition) <= 2 and
+          1 <= len(child_global) <= FIXED_CHILD_GLOBAL_BOUNDARY_CUT_CEILING,
+          'X4_RETAINED_WITNESS_CUT_BOUNDS')
+    _need(not (set(root_boundary) & set(inner_transition)), 'X4_ROOT_TRANSITION_CUT_OVERLAP')
+    return tuple(sorted(root_boundary)), tuple(sorted(inner_transition)), tuple(sorted(child_global))
+
+
+def build_branch_evidence(graph_record, private_witness_evidence, x2_diagnostic, deadline=None):
+    """Return public finite profiles and a private complete evidence graph.
+
+    Inputs are only the fixed candidate graph and already committed X2 saved
+    relations. The frozen X3 decoder rechecks retained-tuple consistency and
+    exactly reproduces both the saved E3 summary and the full X2 diagnostic.
+    Original mass/opportunity/exhaustiveness claims remain inherited evidence.
+    """
+    _tick(deadline)
+    candidate = _candidate(graph_record)
+    evidence, summary = _retained_evidence(candidate, private_witness_evidence, deadline)
+    expected = _expected_x2(evidence, summary)
+    _need(_same_json(expected, x2_diagnostic), 'X4_SAVED_X2_DIAGNOSTIC_DRIFT')
+    peak_ids = sorted({peak for edge in evidence for peak in edge.endpoints})
+    _need(len(peak_ids) == 3, 'X4_SELECTED_PAIR_VERTEX_DENOMINATOR')
+    vertex_handles = {peak: f'v{index:03d}' for index, peak in enumerate(peak_ids)}
+    vertices = {peak: {'hypotheses': {}, 'incidence': [], 'unresolved': []} for peak in peak_ids}
+    public_branches, private_branches = [], []
+    retained_total = 0
+
+    for edge_index, edge in enumerate(evidence):
+        _tick(deadline)
+        for role_index, role in enumerate(('middle', 'child')):
+            vertex = vertices[edge.endpoints[role_index]]
+            vertex['incidence'].append({'edge_index': edge_index, 'role': role})
+            if edge.status != 'COMPLETE':
+                vertex['unresolved'].append(edge_index)
+        complete = edge.status == 'COMPLETE'
+        witnesses, cost_classes = [], {}
+        for index, (middle_mask, middle_formula, child_mask, child_formula) in enumerate(edge.witnesses):
+            _tick(deadline)
+            _need(complete, 'X4_GUARDED_PARTIAL_WITNESS')
+            middle = _assignment(candidate, middle_mask, middle_formula)
+            child = _assignment(candidate, child_mask, child_formula)
+            root_bonds, inner_bonds, child_global_bonds = _bond_sets(candidate, middle[1], child[1])
+            cost = (len(root_bonds), len(inner_bonds))
+            witness_handle = f'e{edge_index}_w{index:04d}'
+            record = {'witness_handle': witness_handle,
+                'middle_assignment': {'formula': middle[0], 'original_atom_ids': middle[1],
+                    'vertex_handle': vertex_handles[edge.endpoints[0]]},
+                'child_assignment': {'formula': child[0], 'original_atom_ids': child[1],
+                    'vertex_handle': vertex_handles[edge.endpoints[1]]},
+                'root_boundary_bonds': root_bonds, 'inner_transition_bonds': inner_bonds,
+                'child_global_boundary_bonds': child_global_bonds, 'cost_pair': cost}
+            witnesses.append(record)
+            cost_classes.setdefault(cost, []).append(witness_handle)
+            for role_index, (role, assignment) in enumerate((('middle', middle), ('child', child))):
+                hypotheses = vertices[edge.endpoints[role_index]]['hypotheses']
+                hypotheses.setdefault(assignment, []).append({'edge_index': edge_index,
+                    'witness_handle': witness_handle, 'role': role})
+        retained_total += len(witnesses)
+        costs = sorted(cost_classes)
+        frontier = pareto_frontier(costs) if complete else None
+        response = budget_response(costs) if complete else None
+        if complete:
+            _need(response == budget_response(frontier), 'X4_FRONTIER_RESPONSE_DRIFT')
+            _need(response[-1] == edge.report['coherent_path_exists'], 'X4_ORIGINAL_SUPPORT_DRIFT')
+        certificates = [{'cost_pair': point, 'witness_handle': min(cost_classes[tuple(point)])}
+                        for point in frontier] if complete else None
+        public_branches.append({'edge_index': edge_index, 'status': edge.status,
+            'saved_witness_count': len(witnesses) if complete else None,
+            'distinct_cost_pairs': costs if complete else None, 'cut_frontier': frontier,
+            'budget_support': response,
+            'old_parent_path_supported': edge.report['coherent_path_exists'] if complete else None,
+            'endpoint_vertex_handles': [vertex_handles[peak] for peak in edge.endpoints]})
+        private_branches.append({'edge_index': edge_index, 'endpoints': edge.endpoints,
+            'loss_tag': edge.loss_tag, 'status': edge.status,
+            'witnesses': witnesses if complete else None,
+            'cost_classes': [{'cost_pair': pair, 'witness_handles': cost_classes[pair]}
+                             for pair in costs] if complete else None,
+            'cut_frontier': frontier, 'budget_support': response,
+            'frontier_certificates': certificates})
+
+    private_vertices, public_vertex_hypotheses, hypothesis_handles = [], [], {}
+    for peak in peak_ids:
+        _tick(deadline)
+        vertex = vertices[peak]
+        handle = vertex_handles[peak]
+        hypotheses = []
+        for index, (assignment, references) in enumerate(sorted(vertex['hypotheses'].items())):
+            hypothesis_handle = handle + f'_h{index:04d}'
+            hypothesis_handles[(peak, assignment)] = hypothesis_handle
+            hypotheses.append({'hypothesis_handle': hypothesis_handle, 'formula': assignment[0],
+                'original_atom_ids': assignment[1], 'branch_references': references})
+        known_complete = not vertex['unresolved']
+        private_vertices.append({'vertex_handle': handle, 'observed_peak_id': peak,
+            'hypotheses': hypotheses, 'branch_incidence': vertex['incidence'],
+            'unresolved_incident_branch_indices': vertex['unresolved'],
+            'hypothesis_set_complete_on_saved_relations': known_complete})
+        public_vertex_hypotheses.append({'vertex_handle': handle,
+            'known_hypothesis_count': len(hypotheses), 'incident_branch_count': len(vertex['incidence']),
+            'hypothesis_set_complete_on_saved_relations': known_complete})
+    for branch in private_branches:
+        for witness in branch['witnesses'] or ():
+            for index, role in enumerate(('middle', 'child')):
+                assignment = witness[role + '_assignment']
+                key = (tuple(assignment['formula']), tuple(assignment['original_atom_ids']))
+                assignment['hypothesis_handle'] = hypothesis_handles[(branch['endpoints'][index], key)]
+
+    vertex_budget_support = []
+    for budget_index, budget in enumerate(BUDGET_GRID):
+        _tick(deadline)
+        lower_count, upper_count = 0, 0
+        for vertex in vertices.values():
+            cells = [public_branches[item['edge_index']]['budget_support'][budget_index]
+                     if public_branches[item['edge_index']]['budget_support'] is not None else None
+                     for item in vertex['incidence']]
+            lower_count += any(cell is True for cell in cells)
+            upper_count += any(cell is not False for cell in cells)
+        _need(0 <= lower_count <= upper_count <= 3, 'X4_VERTEX_SUPPORT_BOUNDS')
+        vertex_budget_support.append({'budget': budget, 'lower_count': lower_count,
+                                      'upper_count': upper_count})
+    profile = [cell for branch in public_branches
+               for cell in (branch['budget_support'] if branch['budget_support'] is not None else [None] * 4)]
+    all_complete = all(edge.status == 'COMPLETE' for edge in evidence)
+    public = {'stage': STAGE, 'status': 'COMPLETE' if all_complete else 'UNRESOLVED_SAVED_SEARCH_LIMIT',
+        'budget_axes': BUDGET_AXES, 'budget_grid': BUDGET_GRID,
+        'fixed_child_global_boundary_cut_ceiling': FIXED_CHILD_GLOBAL_BOUNDARY_CUT_CEILING,
+        'branches': public_branches, 'old_ordered_support': expected['separate_support'],
+        'budget_profile': profile, 'profile_complete': all(cell is not None for cell in profile),
+        'vertex_budget_support': vertex_budget_support,
+        'selected_observed_vertex_count': 3, 'observed_vertex_hypotheses': public_vertex_hypotheses,
+        'theoretical_root_counted_as_observed': False,
+        'candidate_saved_witnesses_retained': retained_total,
+        'saved_relation_consistency_verified': True,
+        'original_search_completeness_claim_reused_from_verified_X2': all_complete,
+        'original_mass_gates_recomputed': False, 'new_witness_searches': 0,
+        'branch_assignments_forced_equal_across_edges': False,
+        'within_path_nested_assignments_retained': True,
+        'witness_multiplicity_used_as_evidence_weight': False,
+        'budget_feasibility_is_correctness_preference': False,
+        'bond_energy_or_reaction_probability_computed': False,
+        'ranking_computed': False, 'confidence_computed': False, 'molecular_rejected': False}
+    private = {'theoretical_root': {'observed': False,
+        'kind': 'CANDIDATE_CONDITIONED_THEORETICAL_ROOT', 'candidate_id': candidate.candidate_id,
+        'candidate_ion_formula': _assignment(candidate, (1 << len(candidate.atoms)) - 1,
+                                             candidate.candidate_ion.ion_formula)[0]},
+        'observed_vertices': private_vertices, 'branches': private_branches,
+        'budget_axes': BUDGET_AXES,
+        'fixed_child_global_boundary_cut_ceiling': FIXED_CHILD_GLOBAL_BOUNDARY_CUT_CEILING,
+        'branch_relation_semantics': 'ORIGINAL_PAIRED_NESTED_WITNESSES__NO_CARTESIAN_COMPLETION',
+        'vertex_semantics': 'BRANCH_REFERENCED_ALTERNATIVES__NO_GLOBAL_EQUALITY_CONSTRAINT',
+        'saved_E3_summary_reconciled_exactly': True, 'saved_X2_diagnostic_reconciled_exactly': True}
+    _tick(deadline)
+    return _plain(public), _plain(private)

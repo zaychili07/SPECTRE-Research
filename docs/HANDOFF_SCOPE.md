@@ -38,3 +38,4 @@ This is a curated source release rather than a claim to contain all historical c
 ## Evidence
 
 Source labels refer to [the source evidence index](EVIDENCE.md), which records archival filenames, member paths and SHA-256 hashes. They identify the exact recovered evidence without requiring access to a private account. The principal boundary documents are `HANDOFF.md` [S01], `START_HERE.md` [S02] and `PROJECT_HISTORY.md` [S03] inside `SPECTRE_Master_Archive_2026-12-02.zip`.
+

@@ -97,3 +97,4 @@ The recorded copyright holder is Novartis Institutes for BioMedical Research Inc
 ## Other recovered third-party notices
 
 The native archive also includes ChEMBL/SureChEMBL license texts, a ChEBI CC BY 4.0 text, source-specific MassBank attribution, and an ISAS source note declaring CC BY-SA for adapted observations. Preserve the original attribution/license documents. These are data-specific terms; they do not grant blanket rights to redistribute all external datasets or model checkpoints. The separate model-credit review covers upstream neural models and must distinguish consideration from actual pre-handoff use.
+

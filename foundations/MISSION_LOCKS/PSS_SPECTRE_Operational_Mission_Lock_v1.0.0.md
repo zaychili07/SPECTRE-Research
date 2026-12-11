@@ -222,3 +222,4 @@ Permitted exceptions require owner authorization, explicit scope/reason, affecte
 
 - Enveda CASMI 2026 dataset: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data (downloadable TEST is a training-derived placeholder).
 
+

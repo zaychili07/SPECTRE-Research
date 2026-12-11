@@ -163,3 +163,4 @@ Sections 1–11 retain v1.0.0 numerical and evidence-preservation obligations, e
 [E6] Microsoft Windows Job objects, https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects (execution mechanism, not host attestation).
 
 Standing rule: Preserve the proof and the failure. Simplify without losing meaning. Measure value in the declared environment. Resolve exclusions before calling a cohort fresh.
+

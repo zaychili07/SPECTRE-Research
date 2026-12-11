@@ -73,3 +73,4 @@ The original history also records a **user-reported public score of 0.124** for 
 ## Evidence and reproducibility
 
 Exact source filenames, archive member paths and SHA-256 hashes appear in [the source evidence index](EVIDENCE.md). This report summarizes the archived outcomes; full reproduction additionally requires the correct source data editions, candidate catalogs, model files, split records and upstream permissions identified by each experiment. It does not imply those external assets are bundled.
+

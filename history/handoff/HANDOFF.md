@@ -42,3 +42,4 @@ For the translator, the measured-companion comparison localizes the tradeoff. Mo
 The official competition lists December 7, 2026 for entry and team merger and December 14, 2026 for final submission, both at 23:59 UTC (6:59 p.m. Eastern). This archive records project evidence through December 2. No competition submission is represented by these R175 results. [Official competition and timeline](https://www.kaggle.com/competitions/enveda-casmi26-molecule-id-mass-spectra/overview)
 
 The competition spectra and organizer equivalence code, the public Enveda deposits and upstream structural catalogs serve different roles. Source-specific manifests and reconstruction notes are in the project files. [Competition data](https://www.kaggle.com/competitions/enveda-casmi26-molecule-id-mass-spectra/data) · [Enveda-180 source extraction](https://github.com/enveda/enveda-180/blob/main/data_processing/extraction/extract.py)
+

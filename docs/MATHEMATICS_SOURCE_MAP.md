@@ -145,3 +145,4 @@ The implementation uses 10,000 replicates and percentile endpoints at 0.025 and 
 ## Reading the source references
 
 `SOURCE_EVIDENCE.json` gives the original member paths and byte hashes. The source packages contain older experimental branches and their original dependency assumptions. This mathematical map verifies correspondence to recovered source; it is not a claim that every historical package is a self-contained, freshly rerun application.
+

@@ -1,0 +1,3 @@
+# Additional acquisition-type control
+
+The initial public natural-product result is dominated by stepped 20/50 spectra. A fixed 40 eV baseline is an incomplete comparator for this acquisition type. Freeze a stronger control before checking its outcome: for an observed stepped scan, use R171's original stepped 20/40/60 model; for a single 35 eV scan, use nearest trained single setting 40. The R171 single setting agrees with any exact supported single energy. Also grade the degree of variation across actual single-energy endpoint predictions so the interpolation's post-hoc size is interpretable. No coefficients will be fit or chosen on these 19 known examples.

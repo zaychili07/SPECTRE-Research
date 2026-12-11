@@ -37,3 +37,4 @@ if (-not (Test-Path -LiteralPath $py)) { throw 'SPECTRE Python missing' }
 **Reminder:** `.venv` activation is optional. Normal Windows PowerShell is an approved execution surface; VS Code is our primary development surface.
 
 **Current gate (2026-10-14):** E0-C1 reported complete; upload JSON report and console summary for independent reconciliation before any E0-C2 run.
+

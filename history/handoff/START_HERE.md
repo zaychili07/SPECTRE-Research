@@ -25,3 +25,4 @@ The native source supplement preserves 14,105 paths from 481 distinct release ar
 3. Treat early retrospective CASMI scores, held reference-spectrum measures and fresh ordinary molecular rankings as separate benchmarks. The last retained fresh ordinary R168 wider score was **0.20903 MRR@25 on 48 AU molecules**. No R175 study in this archive replaced it.
 
 To verify extracted files, run `python verify_archive.py` in the extracted top directory. Standard Python 3 is sufficient. The verification reads each archived member as bytes. It does not execute research scripts, open sealed evaluations or contact any service.
+
