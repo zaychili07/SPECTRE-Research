@@ -158,3 +158,4 @@ Keep the following in the release's provenance manifest:
 
 Link-only integrations and citation records can be included now without vendoring source or weights. Upstream installation and asset downloads should remain optional and use the authors' official locations. Exact model versions and historical execution claims remain controlled by the archive evidence, not by today's upstream documentation.
 
+

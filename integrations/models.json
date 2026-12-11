@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "audited_on": "2026-12-11",
+  "catalog_type": "attributed_external_model_reference_catalog",
+  "description": "External research, model architectures, weights and generated resources retain upstream authorship. This catalog provides credit and official obtain/run references; it supplies no executable model adapters, implementation or weights and does not claim reproduced model performance.",
+  "archive_boundary_date": "2026-12-02",
+  "archive_boundary_meaning": "Date of the controlling recovered SPECTRE archive. It is an archival selection boundary, not a verified actual handoff date.",
+  "actual_handoff_date": null,
+  "actual_handoff_date_status": "not established by the inspected archive evidence",
+  "historical_use_rule": "Unknown historical checkpoints and code revisions remain null. Current inspected revisions are attribution-audit references only.",
+  "checkpoint_used_null_means": "An exact historically used checkpoint is unverified; this is not a claim that the upstream lacks checkpoints.",
+  "vendored_weights": false,
+  "vendored_model_implementations": false,
+  "documentation_file": "../docs/THIRD_PARTY_MODELS.md",
+  "citations_file": "../citations.bib",
+  "license_notices": "../licenses/README.md",
+  "models": [
+    {
+      "id": "MIST",
+      "paper_authors": [
+        "Samuel Goldman",
+        "Jeremy Wohlwend",
+        "Martin Stražar",
+        "Guy Haroush",
+        "Ramnik J. Xavier",
+        "Connor W. Coley"
+      ],
+      "citation_keys": [
+        "goldman2023mist"
+      ],
+      "paper_urls": [
+        "https://doi.org/10.1038/s42256-023-00708-3"
+      ],
+      "use_status": "later_use_documented",
+      "use_confidence": "High confidence in later acknowledgment and explicit user request; an exact historical executed checkpoint is unverified.",
+      "historical_role": "The 3 November first-learned-layer design treats MIST as a future reference and selects no pretrained checkpoint. The 10 December expanded document lists MIST among upstream models. It is retained explicitly at the project author's request.",
+      "current_upstream_inspected": [
+        {
+          "repository": "https://github.com/samgoldman97/mist",
+          "branch": "main_v2",
+          "commit": "126649324655f00f8a8707f75a0c0492b11cbb4f",
+          "commit_date": "2024-06-05T15:30:30Z",
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2022 Samuel Goldman",
+          "license_url": "https://github.com/samgoldman97/mist/blob/126649324655f00f8a8707f75a0c0492b11cbb4f/LICENSE.md",
+          "license_file_copy": "../licenses/MIST.txt",
+          "license_blob_sha": "15606a2ddf355d74b246045f70a413a83de1366f"
+        },
+        {
+          "repository": "https://github.com/coleygroup/MIST",
+          "branch": "main",
+          "commit": "16611b064d6879e1ee6e50a4f97413940835f3e4",
+          "commit_date": "2026-12-08T19:06:57Z",
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2022 Samuel Goldman",
+          "license_url": "https://github.com/coleygroup/MIST/blob/16611b064d6879e1ee6e50a4f97413940835f3e4/LICENSE.md",
+          "license_file_copy": "../licenses/MIST.txt",
+          "license_blob_sha": "15606a2ddf355d74b246045f70a413a83de1366f"
+        }
+      ],
+      "variant_candidates": [
+        {
+          "recipe": "msg-noaug",
+          "checkpoint_filename": "mist_msg_noaug.ckpt"
+        },
+        {
+          "recipe": "msg-aug",
+          "checkpoint_filename": "mist_msg_aug.ckpt"
+        },
+        {
+          "recipe": "canopus-noaug",
+          "checkpoint_filename": "mist_canopus_noaug.ckpt"
+        },
+        {
+          "recipe": "canopus-aug",
+          "checkpoint_filename": "mist_canopus_aug.ckpt"
+        }
+      ],
+      "asset_terms": {
+        "status": "current named improved-repository downloads explicitly identified as MIT; historical asset must be matched",
+        "source": "https://github.com/coleygroup/MIST/blob/16611b064d6879e1ee6e50a4f97413940835f3e4/NOTICE.md",
+        "download_record": "https://zenodo.org/records/24964821",
+        "notes": [
+          "The original MIST README says CSI2022 data cannot be redistributed.",
+          "MIST-aug is an upstream training/checkpoint variant, not an original SPECTRE model.",
+          "MIST-CF is a different formula-prediction model.",
+          "The improved NOTICE credits optional GLACIER code to ms-pred."
+        ]
+      },
+      "official_obtain_and_run_links": [
+        {
+          "purpose": "Original implementation and usage instructions",
+          "url": "https://github.com/samgoldman97/mist"
+        },
+        {
+          "purpose": "Improved implementation, installation, model downloads and inference instructions",
+          "url": "https://github.com/coleygroup/MIST"
+        },
+        {
+          "purpose": "Current improved-repository model/data download record",
+          "url": "https://zenodo.org/records/24964821"
+        }
+      ],
+      "commit_used": null,
+      "checkpoint_used": null,
+      "checkpoint_sha256": null,
+      "catalog_only": true,
+      "runs_in_this_repository": false
+    },
+    {
+      "id": "ICEBERG",
+      "paper_authors_by_version": {
+        "1.0": [
+          "Samuel Goldman",
+          "Janet Li",
+          "Connor W. Coley"
+        ],
+        "2.0/2.1": [
+          "Runzhong Wang",
+          "Mrunali Manjrekar",
+          "Babak Mahjour",
+          "Julian Avila-Pacheco",
+          "Joules Provenzano",
+          "Erin E. Reynolds",
+          "Magdalena Lederbauer",
+          "Eivgeni Mashin",
+          "Samuel Goldman",
+          "Mingxun Wang",
+          "Jing-Ke Weng",
+          "Desirée L. Plata",
+          "Clary B. Clish",
+          "Connor W. Coley"
+        ]
+      },
+      "citation_keys": [
+        "goldman2024iceberg",
+        "wang2026iceberg2"
+      ],
+      "paper_urls": [
+        "https://doi.org/10.1021/acs.analchem.3c04654",
+        "https://doi.org/10.1038/s41592-026-03376-4"
+      ],
+      "use_status": "public_simulation_use_confirmed_in_december_2_archive",
+      "use_confidence": "High confidence in R162 public-simulation reuse from archive review. The actual checkpoint and simulation-release license still require matching.",
+      "historical_role": "R162 reused 48 public deprotonated simulation shards; R162B designed a reuse protocol. These records occur in the 2 December archive. Reusing predictions does not establish direct execution or training of the neural model.",
+      "current_upstream_inspected": [
+        {
+          "repository": "https://github.com/coleygroup/ms-pred",
+          "branch": "main",
+          "commit": "e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6",
+          "commit_date": "2026-11-03T03:03:50Z",
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2023 Samuel Goldman",
+          "license_url": "https://github.com/coleygroup/ms-pred/blob/e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6/LICENSE",
+          "license_file_copy": "../licenses/ms-pred.txt",
+          "license_blob_sha": "9adbe3238e983aca158203d0079c6041d1ad2479"
+        }
+      ],
+      "simulation_release_used": null,
+      "asset_terms": {
+        "status": "asset-specific",
+        "source": "https://github.com/coleygroup/ms-pred/blob/e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6/README.md",
+        "summary": "The official README distinguishes open MassSpecGym-trained weights from NIST-trained pretrained weights requiring proof of a NIST license. The reused simulation shards need their own source, version, terms and hash record; the source-code MIT license alone does not establish that archive's license."
+      },
+      "official_obtain_and_run_links": [
+        {
+          "purpose": "Official installation, prediction, version selection and MassSpecGym model links",
+          "url": "https://github.com/coleygroup/ms-pred"
+        },
+        {
+          "purpose": "Legacy ICEBERG 1.0 instructions",
+          "url": "https://github.com/coleygroup/ms-pred/tree/iceberg_1.0"
+        },
+        {
+          "purpose": "ICEBERG 2.0 instructions",
+          "url": "https://github.com/coleygroup/ms-pred/tree/iceberg_2.0"
+        }
+      ],
+      "commit_used": null,
+      "checkpoint_used": null,
+      "checkpoint_sha256": null,
+      "catalog_only": true,
+      "runs_in_this_repository": false
+    },
+    {
+      "id": "GLACIER",
+      "paper_authors": [
+        "Rui-Xi Wang",
+        "Runzhong Wang",
+        "Connor W. Coley"
+      ],
+      "citation_keys": [
+        "wang2026glacier"
+      ],
+      "paper_urls": [
+        "https://arxiv.org/abs/2606.29161"
+      ],
+      "use_status": "optional_route_in_december_2_archive_and_documented_later",
+      "use_confidence": "High confidence in documentary mentions; execution before the archive boundary is unproven.",
+      "historical_role": "Named as an optional route in R162 and listed in the 10 December expanded document. No model run is inferred from an optional-protocol mention.",
+      "current_upstream_inspected": [
+        {
+          "repository": "https://github.com/coleygroup/ms-pred",
+          "branch": "main",
+          "commit": "e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6",
+          "commit_date": "2026-11-03T03:03:50Z",
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2023 Samuel Goldman",
+          "license_url": "https://github.com/coleygroup/ms-pred/blob/e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6/LICENSE",
+          "license_file_copy": "../licenses/ms-pred.txt",
+          "license_blob_sha": "9adbe3238e983aca158203d0079c6041d1ad2479"
+        }
+      ],
+      "asset_terms": {
+        "status": "asset-specific",
+        "source": "https://github.com/coleygroup/ms-pred",
+        "summary": "Same official MassSpecGym versus NIST pretrained-asset distinction as ICEBERG."
+      },
+      "official_obtain_and_run_links": [
+        {
+          "purpose": "Official installation, MassSpecGym checkpoint link, training and prediction instructions",
+          "url": "https://github.com/coleygroup/ms-pred"
+        }
+      ],
+      "commit_used": null,
+      "checkpoint_used": null,
+      "checkpoint_sha256": null,
+      "catalog_only": true,
+      "runs_in_this_repository": false
+    },
+    {
+      "id": "FLARE",
+      "paper_authors": [
+        "Yan Zhou Chen",
+        "Blake Rushing",
+        "Soha Hassoun"
+      ],
+      "citation_keys": [
+        "chen2026flare"
+      ],
+      "paper_urls": [
+        "https://doi.org/10.64898/2026.01.27.702086"
+      ],
+      "use_status": "later_use_documented",
+      "use_confidence": "High confidence in the later model list; execution before the archive boundary is unproven.",
+      "historical_role": "Listed as an upstream scoring model in the 10 December expanded document.",
+      "current_upstream_inspected": [
+        {
+          "repository": "https://huggingface.co/spaces/HassounLab/FLARE",
+          "branch": "main",
+          "commit": "c1cd2736dc699b3c2751672b4be9db278b04c896",
+          "commit_date": null,
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2026 Yan Zhou Chen and Soha Hassoun",
+          "license_url": "https://huggingface.co/spaces/HassounLab/FLARE/blob/c1cd2736dc699b3c2751672b4be9db278b04c896/LICENSE",
+          "license_file_copy": "../licenses/FLARE.txt",
+          "license_blob_sha": null
+        }
+      ],
+      "asset_terms": {
+        "status": "explicit MIT for source and checkpoints distributed in the official repository",
+        "source": "https://huggingface.co/spaces/HassounLab/FLARE/blob/c1cd2736dc699b3c2751672b4be9db278b04c896/README.md",
+        "summary": "Current README explicitly covers FLARE source and distributed pretrained checkpoints; third-party software, datasets and externally sourced materials retain their own terms."
+      },
+      "notes": [
+        "Use the current three-author 2026 paper citation; older search-index README citation text was provisional.",
+        "Software copyright holders and paper authors are separate attribution fields.",
+        "Credit MIST subformula tooling when actually used."
+      ],
+      "official_obtain_and_run_links": [
+        {
+          "purpose": "Official setup, inference and reproduction recipes",
+          "url": "https://huggingface.co/spaces/HassounLab/FLARE/blob/main/README.md"
+        },
+        {
+          "purpose": "Official pretrained-model files",
+          "url": "https://huggingface.co/spaces/HassounLab/FLARE/tree/main/pretrained_models"
+        }
+      ],
+      "commit_used": null,
+      "checkpoint_used": null,
+      "checkpoint_sha256": null,
+      "catalog_only": true,
+      "runs_in_this_repository": false
+    },
+    {
+      "id": "MS-AGG",
+      "paper_authors": [
+        "Yinkai Wang",
+        "Yan Zhou Chen",
+        "Soha Hassoun"
+      ],
+      "citation_keys": [
+        "wang2026msagg"
+      ],
+      "paper_urls": [
+        "https://arxiv.org/abs/2611.40614"
+      ],
+      "citation_verification": "Official source repository and license were read directly. Canonical arXiv retrieval was unavailable during the audit; paper title/author metadata was corroborated in indexed original-manuscript copies and should be checked against a canonical or archived title page.",
+      "use_status": "later_use_documented",
+      "use_confidence": "High confidence in the later model list; execution before the archive boundary is unproven.",
+      "historical_role": "Listed as an upstream learned aggregator in the 10 December expanded document.",
+      "current_upstream_inspected": [
+        {
+          "repository": "https://github.com/HassounLab/MS-AGG",
+          "branch": "main",
+          "commit": "8f0579181b715edad486beb452e7ffbbcbb85752",
+          "commit_date": "2026-11-29T03:14:55Z",
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2026 MS-AGG contributors",
+          "license_url": "https://github.com/HassounLab/MS-AGG/blob/8f0579181b715edad486beb452e7ffbbcbb85752/LICENSE",
+          "license_file_copy": "../licenses/MS-AGG.txt",
+          "license_blob_sha": "b79d9f7f25d877f6a8d4d914f76cf763e02dc2a0"
+        }
+      ],
+      "asset_terms": {
+        "status": "separate artifacts; no blanket license for every external checkpoint established",
+        "source": "https://github.com/HassounLab/MS-AGG/blob/main/docs/ARTIFACTS.md",
+        "summary": "Fingerprint/ranker files and raw-feature dependencies are distributed separately. The DreaMS checkpoint source has its own terms."
+      },
+      "constituent_models_to_credit_if_used": [
+        "JESTR",
+        "FLARE",
+        "ICEBERG",
+        "DreaMS"
+      ],
+      "notes": [
+        "A recalled personal permission is not a substitute for the actual license and paper credit.",
+        "Cached constituent scores do not by themselves establish that SPECTRE directly executed every constituent model."
+      ],
+      "official_obtain_and_run_links": [
+        {
+          "purpose": "Official installation and scoring workflow",
+          "url": "https://github.com/HassounLab/MS-AGG"
+        },
+        {
+          "purpose": "Official artifact layout and acquisition information",
+          "url": "https://github.com/HassounLab/MS-AGG/blob/main/docs/ARTIFACTS.md"
+        },
+        {
+          "purpose": "Official JESTR, FLARE and ICEBERG adapter instructions",
+          "url": "https://github.com/HassounLab/MS-AGG/blob/main/docs/ANNOTATION_SCORES.md"
+        }
+      ],
+      "commit_used": null,
+      "checkpoint_used": null,
+      "checkpoint_sha256": null,
+      "catalog_only": true,
+      "runs_in_this_repository": false
+    },
+    {
+      "id": "JESTR",
+      "paper_authors": [
+        "Apurva Kalia",
+        "Yan Zhou Chen",
+        "Dilip Krishnan",
+        "Soha Hassoun"
+      ],
+      "citation_keys": [
+        "kalia2025jestr"
+      ],
+      "paper_urls": [
+        "https://doi.org/10.1093/bioinformatics/btaf354"
+      ],
+      "use_status": "prior_art_and_later_constituent_score",
+      "use_confidence": "High confidence in cited precedent and later score credit; direct model execution is unverified.",
+      "historical_role": "R170 cites JESTR as a hard-negative precedent. The later expanded document lists its score among those aggregated by MS-AGG. These are distinct from proof of direct inference.",
+      "current_upstream_inspected": [
+        {
+          "repository": "https://github.com/HassounLab/JESTR1",
+          "branch": "main",
+          "commit": "a5619c18a85a49171d60ead079684ae667cc0dd0",
+          "commit_date": "2026-05-08T14:34:16Z",
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2024 Hassoun Lab:  Computational Systems + Synthetic Biology",
+          "license_url": "https://github.com/HassounLab/JESTR1/blob/a5619c18a85a49171d60ead079684ae667cc0dd0/LICENSE",
+          "license_file_copy": "../licenses/JESTR.txt",
+          "license_blob_sha": "637f40a2a181d2d2e2d69527d25e4f19dfb6b3d7"
+        }
+      ],
+      "asset_terms": {
+        "status": "repository MIT; exact historical asset still needs matching",
+        "source": "https://github.com/HassounLab/JESTR1/blob/main/README.md",
+        "summary": "README provides NPLIB1/MassSpecGym model locations and restricts public release of other datasets. Separate terms for every external asset were not established by this audit."
+      },
+      "notes": [
+        "Use the published four-author journal citation, which includes Yan Zhou Chen; the older arXiv metadata has a different author list."
+      ],
+      "official_obtain_and_run_links": [
+        {
+          "purpose": "Official setup, ranking demo and training instructions",
+          "url": "https://github.com/HassounLab/JESTR1"
+        },
+        {
+          "purpose": "Official MassSpecGym assets location",
+          "url": "https://github.com/HassounLab/JESTR1/tree/main/data/MassSpecGym"
+        },
+        {
+          "purpose": "Official NPLIB1 assets location",
+          "url": "https://github.com/HassounLab/JESTR1/tree/main/data/NPLIB1"
+        }
+      ],
+      "commit_used": null,
+      "checkpoint_used": null,
+      "checkpoint_sha256": null,
+      "catalog_only": true,
+      "runs_in_this_repository": false
+    },
+    {
+      "id": "FIORA",
+      "paper_authors": [
+        "Yannek Nowatzky",
+        "Francesco Friedrich Russo",
+        "Jan Lisec",
+        "Alexander Kister",
+        "Knut Reinert",
+        "Thilo Muth",
+        "Philipp Benner"
+      ],
+      "citation_keys": [
+        "nowatzky2025fiora"
+      ],
+      "paper_urls": [
+        "https://doi.org/10.1038/s41467-025-57422-4"
+      ],
+      "use_status": "later_use_documented",
+      "use_confidence": "High confidence in later formula-reranker judge credit; execution before the archive boundary is unproven.",
+      "historical_role": "The 10 December expanded document lists FIORA in a formula-reranker judge role; SPECTRE's wrapper remains distinct from the upstream predictor.",
+      "current_upstream_inspected": [
+        {
+          "repository": "https://github.com/BAMeScience/fiora",
+          "branch": "main",
+          "commit": "e19ef82c9a6cb9dbac92bce23e914008f1aeb44e",
+          "commit_date": "2026-04-28T08:44:55Z",
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2022 [Yannek Nowatzky, Bundesanstalt für Materialforschung und -prüfung (BAM)]",
+          "license_url": "https://github.com/BAMeScience/fiora/blob/e19ef82c9a6cb9dbac92bce23e914008f1aeb44e/LICENSE",
+          "license_file_copy": "../licenses/FIORA.txt",
+          "license_blob_sha": "8876edf0e1b3d2ba69e08b242b1164c576b925de"
+        }
+      ],
+      "asset_terms": {
+        "status": "current defaults described as open-source; exact historical model must be matched",
+        "source": "https://github.com/BAMeScience/fiora/blob/main/README.md",
+        "summary": "Current defaults are packaged under fiora/resources/models. The paper's availability statement includes open-source weights; this does not cover the commercial NIST'17 training library."
+      },
+      "notes": [
+        "The Python FIORA model and the R fioRa wrapper are separate contributions."
+      ],
+      "official_obtain_and_run_links": [
+        {
+          "purpose": "Official installation, packaged model, prediction and training instructions",
+          "url": "https://github.com/BAMeScience/fiora"
+        }
+      ],
+      "commit_used": null,
+      "checkpoint_used": null,
+      "checkpoint_sha256": null,
+      "catalog_only": true,
+      "runs_in_this_repository": false
+    },
+    {
+      "id": "MIST-CF",
+      "paper_authors": [
+        "Samuel Goldman",
+        "Jiayi Xin",
+        "Joules Provenzano",
+        "Connor W. Coley"
+      ],
+      "citation_keys": [
+        "goldman2024mistcf"
+      ],
+      "paper_urls": [
+        "https://doi.org/10.1021/acs.jcim.3c01082"
+      ],
+      "use_status": "prior_art",
+      "use_confidence": "High confidence in chemistry-note reference; execution is unverified.",
+      "historical_role": "Reviewed as formula-inference prior art in the chemistry notes; different from the MIST fingerprint model.",
+      "current_upstream_inspected": [
+        {
+          "repository": "https://github.com/samgoldman97/mist-cf",
+          "branch": "main",
+          "commit": "71c820b43825e0b0a58680a3690f29a7352290f4",
+          "commit_date": "2023-09-20T21:04:41Z",
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2023 Sam Goldman",
+          "license_url": "https://github.com/samgoldman97/mist-cf/blob/71c820b43825e0b0a58680a3690f29a7352290f4/LICENSE",
+          "license_file_copy": "../licenses/MIST-CF.txt",
+          "license_blob_sha": "ed2c0b1b2904c7e7859c4c0b3f35014dd3d933e3"
+        }
+      ],
+      "asset_terms": {
+        "status": "not required for citation-only role; exact asset download not audited",
+        "source": "https://github.com/samgoldman97/mist-cf",
+        "summary": "The paper identifies the optional NIST subset as license-restricted."
+      },
+      "official_obtain_and_run_links": [
+        {
+          "purpose": "Official formula prediction, training and checkpoint instructions",
+          "url": "https://github.com/samgoldman97/mist-cf"
+        }
+      ],
+      "commit_used": null,
+      "checkpoint_used": null,
+      "checkpoint_sha256": null,
+      "catalog_only": true,
+      "runs_in_this_repository": false
+    },
+    {
+      "id": "DreaMS",
+      "paper_authors": [
+        "Roman Bushuiev",
+        "Anton Bushuiev",
+        "Raman Samusevich",
+        "Corinna Brungs",
+        "Josef Sivic",
+        "Tomáš Pluskal"
+      ],
+      "citation_keys": [
+        "bushuiev2026dreams"
+      ],
+      "paper_urls": [
+        "https://doi.org/10.1038/s41587-025-02663-3"
+      ],
+      "use_status": "planned_reference_or_conditional_indirect_dependency",
+      "use_confidence": "High confidence in planning reference; indirect MS-AGG use applies only if the relevant raw-feature pipeline was used.",
+      "historical_role": "Future reference in the 3 November design. The current official MS-AGG artifact guide identifies DreaMS as a feature dependency, which does not alone establish SPECTRE executed it.",
+      "current_upstream_inspected": [
+        {
+          "repository": "https://github.com/pluskal-lab/DreaMS",
+          "branch": "main",
+          "commit": "dbec3a0b514a99e5056cfccde4559fda8cfe8129",
+          "commit_date": "2026-04-27T19:45:04Z",
+          "inspected_on": "2026-12-11",
+          "is_historical_used_revision": false,
+          "code_license_spdx": "MIT",
+          "copyright_notice": "Copyright (c) 2024 Roman Bushuiev",
+          "license_url": "https://github.com/pluskal-lab/DreaMS/blob/dbec3a0b514a99e5056cfccde4559fda8cfe8129/LICENSE",
+          "license_file_copy": "../licenses/DreaMS.txt",
+          "license_blob_sha": "a6ff36b47e847372bf8b4436fc232ca56a44bc1b"
+        }
+      ],
+      "asset_terms": {
+        "status": "source-specific",
+        "sources": [
+          {
+            "url": "https://zenodo.org/records/10997887",
+            "spdx_id": "CC-BY-4.0",
+            "files": [
+              "embedding_model.ckpt",
+              "ssl_model.ckpt"
+            ]
+          },
+          {
+            "url": "https://huggingface.co/roman-bushuiev/DreaMS",
+            "spdx_id": "MIT"
+          }
+        ],
+        "summary": "Preserve the exact source's terms. Do not substitute the Hugging Face model card's MIT label for the separate Zenodo checkpoint terms."
+      },
+      "official_obtain_and_run_links": [
+        {
+          "purpose": "Official installation and usage instructions",
+          "url": "https://github.com/pluskal-lab/DreaMS"
+        },
+        {
+          "purpose": "Zenodo checkpoints referenced by MS-AGG, CC BY 4.0",
+          "url": "https://zenodo.org/records/10997887"
+        },
+        {
+          "purpose": "Author-hosted alternative model distribution, labeled MIT",
+          "url": "https://huggingface.co/roman-bushuiev/DreaMS"
+        }
+      ],
+      "commit_used": null,
+      "checkpoint_used": null,
+      "checkpoint_sha256": null,
+      "catalog_only": true,
+      "runs_in_this_repository": false
+    }
+  ]
+}
