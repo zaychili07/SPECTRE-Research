@@ -1,0 +1,527 @@
+{
+  "schema": "PSS_SPECTRE_FIRST_LEARNED_LAYER_DESIGN_V1",
+  "version": "0.1.0",
+  "prepared_date": "2026-11-03",
+  "status": "RESEARCH_DESIGN_PROPOSAL__NO_TRAINED_MODEL_OR_LAUNCH_AUTHORITY",
+  "title": "First learned SPECTRE layer: spectrum-conditioned structural compatibility",
+  "purpose": "Recommend a concrete first model family, authenticated inputs, independent data route, controls and bounded implementation sequence. This is a successor design note; it does not modify the preserved pilot protocol or any scientific release.",
+  "predecessor": {
+    "filename": "PSS_SPECTRE_SPECTRUM_STRUCTURE_COMPATIBILITY_PILOT_PROTOCOL_v0.1.0.json",
+    "library_file_id": "PRIVATE_LIBRARY_ID_REMOVED",
+    "bytes": 21429,
+    "sha256": "FB8B3A2246DED7258FAC8DC07FF364193E4B1032465668DC4DF60675527DF3DC",
+    "preserved_unchanged": true
+  },
+  "executive_decision": {
+    "first_capability": "Predictive compatibility between a measured MS/MS spectrum and a candidate molecular structure.",
+    "recommended_primary_family": "A compact DeepSets spectrum encoder interacting with fixed, audited graph-derived molecular fingerprints.",
+    "simplest_reference": "A low-rank bilinear interaction using a fixed spectral representation, with the same molecular features, data and control tasks.",
+    "proposed_training_route": "Fit a small model on independent admitted spectrum–structure examples. Exact cohort, training budget and hyperparameter selection remain to be bound after a census.",
+    "pretrained_role": "MIST and DreaMS remain separately reviewable alternatives or references. No pretrained checkpoint is selected or implicitly admitted.",
+    "initial_output_authority": "Candidate scores, domain states and control readout only. No authority to replace X4/X14, alter existing candidate populations, or publish an adopted SPECTRE ranking.",
+    "model_choice_is_provisional": true,
+    "pretrained_checkpoint_selected": null,
+    "confidence_feature": "Deferred. A compatibility score and a ranking loss do not establish calibrated identification confidence.",
+    "physical_mechanism_claim": false
+  },
+  "scientific_hypothesis": {
+    "statement": "For independently held-out same-formula candidates, a measured peak pattern changes the useful preference among molecular structural features. The jointly learned relationship improves candidate discrimination beyond a capable structure-only control.",
+    "relation_to_omr1": "OMR1's reported equivalence concerns the fixed matching projection and shared reachable masses. A candidate's full authenticated structure supplies different inputs, but useful learned discrimination is not implied by structural difference alone.",
+    "source_of_direction": "Independent spectrum–structure labels determine fitted preferences. No hydrogen-deficit penalty, attachment preference, query-specific exception or manual chemical weight is introduced.",
+    "necessary_not_sufficient": "Distinct model representations make separation possible; they do not establish accuracy, physical explanation or a beneficial SPECTRE ranking change.",
+    "falsifiers": [
+      "The proposed molecular representation collapses the relevant candidate comparisons.",
+      "The jointly trained model shows no useful independent discrimination beyond capable structure-only controls.",
+      "Apparent gains survive controlled spectrum replacement in a way consistent with molecular priors or acquisition/source shortcuts.",
+      "Reciprocal same-formula comparisons do not establish useful spectrum-dependent preference.",
+      "Performance fails to transfer to structurally separated, acquisition-relevant evaluation.",
+      "The admitted data are insufficient for the proposed model or controls.",
+      "The complete frozen inference path fails the native resource envelope.",
+      "A later SPECTRE integration fails any unchanged advancement requirement."
+    ],
+    "scope_of_negative_result": "A negative result applies to the specified representation, data, model and policy. It does not establish that all statistical learning or all spectral information is uninformative."
+  },
+  "input_contract_proposal": {
+    "spectrum": {
+      "source": "Authenticated measured observations and original observation IDs. Use the complete admitted retained peak list, including anchor observations where admitted, rather than only residual matching summaries.",
+      "no_new_raw_data_assumption": "The existence of full raw spectra beyond retained observations is not assumed. Accessing or changing that population requires an explicit input contract.",
+      "required_fields": [
+        "original_observation_id",
+        "m_z",
+        "intensity",
+        "precursor_m_z",
+        "adduct_or_polarity_state"
+      ],
+      "context_fields": "Precursor formula may be used only when admitted as known input. Instrument and collision-energy records are retained for stratification and controls; use as model covariates must be declared before training.",
+      "feature_direction": "Mass-aware continuous encoding of absolute m/z, normalized intensity, precursor m/z, and optionally the precursor-to-peak m/z difference.",
+      "mass_encoding": "A fixed multiscale continuous/Fourier encoding is a candidate preprocessing choice. Its frequencies, scaling and numerical precision remain to be specified from admitted mass range and measurement resolution, before learning outcomes.",
+      "precursor_difference_semantics": "A precursor-to-peak m/z difference is a numerical feature. It is not automatically a measured neutral loss or proof of a physical parent–daughter relation.",
+      "intensity_normalization": "Propose one spectrum-local normalization, applied identically to training and inference. Preserve source values and zeros; empty or all-zero cases require an explicit unavailable/admission rule.",
+      "preprocessing_alignment": "External training inputs must use a declared observation-selection rule compatible with SPECTRE's retained-data population. Do not silently adopt the example benchmark's top-60 peak truncation.",
+      "inherited_reference_ceiling": 32,
+      "ceiling_note": "The inspected RCS1 contract admits at most 32 retained observations and 29 residual observations. These are historical bounds to reconcile in the new contract, not permission to manufacture or discard peaks.",
+      "missing_metadata": "Retain missingness explicitly. Do not equate eV with normalized collision energy or infer identical actual acquisition conditions from identical model-context values.",
+      "immutable_measurement_record": true
+    },
+    "structure": {
+      "source": "Authenticated full candidate structure, with a verified relationship to the preserved graph and original atom/bond IDs.",
+      "proposed_representation": "A fixed 4096-component Morgan fingerprint; radius 2 is a provisional engineering choice, not a scientifically validated setting.",
+      "provisional_configuration": {
+        "dimensions": 4096,
+        "radius": 2,
+        "use_bond_types": true,
+        "include_ring_membership": true,
+        "stereochemistry": "Align with the declared target identity. The proposed external task is 2D connectivity; do not silently claim stereoisomer discrimination.",
+        "counts_or_bits": "Binary fingerprint is the provisional default. Count representation is a separately declared variant, not an outcome-selected change.",
+        "provider_version": "Not newly selected. Historical RDKit admission and current active release dependencies must be reconciled before feature generation."
+      },
+      "fields_to_preserve_and_verify": [
+        "element",
+        "original_bonds_and_bond_types",
+        "aromaticity",
+        "formal_charge",
+        "hydrogen_representation",
+        "isotopic_state_if_present",
+        "identity_convention"
+      ],
+      "formal_charge": "A neutral molecular formula or net-neutral structure does not imply every atom has zero formal charge. Preserve available charge information, or declare the unsupported input; do not silently neutralize it.",
+      "standardization": "Derive learning inputs after authenticating source bytes. Apply the same parsing and standardization to positives and competing candidates, preserving original identities and a correspondence record.",
+      "no_candidate_id_feature": true,
+      "no_candidate_order_feature": true,
+      "no_database_popularity_feature": true,
+      "no_query_answer_feature": true,
+      "atom_order": "Atom numbering and SMILES spelling are provenance, not scientific predictive features.",
+      "alternatives": "Retain saved fragment/mask alternatives. Correct molecular identity is not supervision that any particular alternative is the true physical mechanism."
+    },
+    "existing_evidence": {
+      "first_model_inputs": "X4/X14 scores or profiles are not required by the proposed external compatibility model. This isolates whether the new spectrum–structure relationship supplies useful evidence.",
+      "preservation": "Keep all existing X4/X14 decisions, applicability states and graph records.",
+      "incremental_value_claim": "External compatibility improvement alone does not establish additional value beyond X4/X14. That requires a bounded existing-evidence comparison or later SPECTRE integration."
+    }
+  },
+  "model_proposal": {
+    "notation": {
+      "R": "Admitted observed peak set.",
+      "c": "Prespecified permitted context, identical across candidates in a query.",
+      "e_i": "Frozen feature vector for observed peak i.",
+      "z_G": "Fixed d_g-dimensional representation of candidate G.",
+      "h": "Learned r-dimensional spectrum/context representation.",
+      "B": "Learned r by d_g molecular projection.",
+      "b": "Learned d_g-dimensional explicit candidate-prior term."
+    },
+    "peak_encoder": "phi: D -> 128 -> 128, with nonlinear activations.",
+    "pooling": "Masked sum of transformed actual peaks. Apply the mask after peak transformation so padded zeros cannot contribute learned biases.",
+    "spectrum_encoder": "rho: 128 -> 128 -> 32 in the illustrative core. Any context-processing path must be specified and included in parameter/resource accounting.",
+    "molecular_projection": "B: 4096 -> 32, bias-free.",
+    "score": "s(R,G,c) = b^T z(G) + h_theta(R,c)^T B z(G)",
+    "spectrum_encoder_equation": "h_theta(R,c) = rho_theta(sum_{i in R} phi_theta(e_i), c)",
+    "preference_equation": "s(R,A,c)-s(R,B,c) = [b+B^T h_theta(R,c)]^T [z(A)-z(B)]",
+    "interpretation": "The spectrum changes the learned weights applied to candidate structural features. The formula defines a trainable architecture, not a fragmentation law or a new frozen SPECTRE ranking equation.",
+    "candidate_prior_caution": "The explicit b term is inspectable, but constant components of h may also encode molecular priors. The term is not a complete causal decomposition; a separately trained structure-only control remains necessary.",
+    "ruled_out_architecture": {
+      "form": "s(R,G)=a(R)+b(G)",
+      "proof": "For a fixed query, s(R,A)-s(R,B)=b(A)-b(B), so the spectrum cannot change relative candidate order.",
+      "consequence": "A linear layer on concatenated independent spectrum and structure features is insufficient unless cross-modal interactions or a suitable nonlinear joint mechanism are added."
+    },
+    "simpler_reference": {
+      "form": "s_linear(R,G)=b^T z(G)+(A x(R))^T B z(G)",
+      "role": "Test whether a simple learned interaction suffices before attributing improvement to nonlinear spectral encoding.",
+      "fairness": "Use the same admitted data, molecular representation, competing candidates, controls and selection discipline.",
+      "spectral_features": "The fixed x(R) construction remains to be specified and audited. It must retain informative mass/intensity coordinates, not collapse back to OMR1's equivalent summaries."
+    },
+    "illustrative_parameter_bound": {
+      "assumptions": "Core model only: phi D->128->128 with biases; rho128->128->32 with biases; bias-free B4096->32; b4096. No extra context path or preprocessing parameters.",
+      "peak_feature_dimension_ceiling": 256,
+      "molecular_dimensions": 4096,
+      "latent_dimensions": 32,
+      "parameter_formula": "128*D + 172448",
+      "parameter_count_at_ceiling": 205216,
+      "storage_dtype": "float32",
+      "parameter_storage_bytes_at_ceiling": 820864,
+      "meaning": "A parameter-storage calculation only. It does not bound process memory, dataset memory, preprocessing, native libraries, training state, captured evidence or runtime.",
+      "scientifically_validated": false
+    },
+    "capacity_limitations": [
+      "A fixed local fingerprint can lose distinctions through hashing/folding or through the selected structural radius.",
+      "DeepSets pooling is permutation invariant but finite width need not preserve every possible peak relationship.",
+      "Increasing network depth does not repair identical molecular inputs.",
+      "No learned embedding is assumed to be injective or chemically causal.",
+      "Native numerical precision and tie handling require an explicit later specification."
+    ]
+  },
+  "representation_audit": {
+    "before_training": [
+      "Declare target identity and resolve aliases before assigning positives and negatives.",
+      "Check exact molecular-feature equality within each admitted ambiguity group, including all seven focal candidates without consulting which is correct.",
+      "Report hash/folding collisions separately from identical local-feature multisets.",
+      "Verify the same molecular graph under atom permutations and equivalent serializations produces the intended same features.",
+      "Verify peak ordering, padding and batching do not create unintended score differences.",
+      "Check mass-encoding sensitivity at the admitted measurement resolution; do not equate a feature transformation with extra physical precision.",
+      "Preserve zero-intensity observations according to the declared input rule.",
+      "Record missing, out-of-domain and invalid inputs separately from valid zero-valued features."
+    ],
+    "collision_implication": "If z(A)=z(B) and all other candidate inputs agree, this proposed model necessarily assigns equal scores for every spectrum.",
+    "collision_response": "Report the affected contrasts as architecturally unresolved. Any representation revision must be general, documented and fixed before model-outcome selection; do not add a feature keyed to the known correct candidate.",
+    "audit_status": "Not executed."
+  },
+  "independent_data_route": {
+    "repository": "roman-bushuiev/MassSpecGym",
+    "version": "1.5",
+    "revision": "018a9542378725cf5620423f930608730c36dd8c",
+    "why_this_route": "Public spectrum–structure pairs, explicit folds and formula-conditioned candidate pools provide a concrete external pilot route. Suitability inside SPECTRE's domain is not established by overall dataset size.",
+    "published_commitments": [
+      {
+        "path": "data/MassSpecGym1.5.tsv",
+        "bytes": 261197365,
+        "sha256": "50CFDD1D22F79543C59555F9CE43C6893BD788A19A42B21FB4E2E3A54673C06A",
+        "pointer_url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/raw/018a9542378725cf5620423f930608730c36dd8c/data/MassSpecGym1.5.tsv",
+        "payload_url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/resolve/018a9542378725cf5620423f930608730c36dd8c/data/MassSpecGym1.5.tsv"
+      },
+      {
+        "path": "data/molecules/MassSpecGym1.5_retrieval_candidates_formula.json",
+        "bytes": 370306399,
+        "sha256": "454636D2346AEBB3CD87EDC2EFC3FA1BF91EB8E0219EDFF5880F02AA537AC954",
+        "pointer_url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/raw/018a9542378725cf5620423f930608730c36dd8c/data/molecules/MassSpecGym1.5_retrieval_candidates_formula.json",
+        "payload_url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/resolve/018a9542378725cf5620423f930608730c36dd8c/data/molecules/MassSpecGym1.5_retrieval_candidates_formula.json"
+      }
+    ],
+    "commitment_status": "Expected size/hash values read from official immutable Git LFS pointers. Full payloads have not been downloaded or locally hash-verified.",
+    "combined_advertised_payload_bytes": 631503764,
+    "stage_one_requirement": "The main TSV suffices for initial spectrum/molecule eligibility counts. Candidate-pool analysis additionally needs the formula candidate payload.",
+    "memory_note": "On-disk bytes are not an in-memory footprint. A later bounded implementation should stream/index these payloads rather than assume a full JSON object fits.",
+    "data_fields": [
+      "identifier",
+      "mzs",
+      "intensities",
+      "smiles",
+      "inchikey",
+      "formula",
+      "precursor_formula",
+      "parent_mass",
+      "precursor_mz",
+      "adduct",
+      "instrument_type",
+      "collision_energy",
+      "fold",
+      "simulation_challenge"
+    ],
+    "partition_rule": "Use the scientific fold column, not the dataset viewer's single val loader split. Keep original structural partitions while auditing identities and replicates.",
+    "formula_conditioning": "Report this as a known-formula candidate task. Do not present it as formula-free identification.",
+    "current_eligible_counts": null,
+    "current_candidate_pool_counts": null,
+    "current_matched_control_counts": null,
+    "payload_downloaded": false,
+    "local_hash_verified": false
+  },
+  "first_census": {
+    "scope": "Bounded admission and descriptive metadata/representation census. No SPECTRE fragment enumeration, trained model, new SPECTRE ranking or MRR.",
+    "source_domain_confirmed": {
+      "precursor_adduct": "[M+H]+",
+      "neutral_formula_elements": [
+        "C",
+        "H",
+        "N",
+        "O"
+      ],
+      "heavy_atom_elements": [
+        "C",
+        "N",
+        "O"
+      ],
+      "graph_connected": true,
+      "minimum_heavy_atoms": 1,
+      "maximum_heavy_atoms": 18,
+      "maximum_original_bonds": 48,
+      "bond_kinds": [
+        "SINGLE",
+        "DOUBLE",
+        "TRIPLE",
+        "AROMATIC"
+      ],
+      "maximum_formula_atoms_including_added_proton": 160,
+      "atom_charge_convention": "Not fully encoded by the old element/bond graph; must be preserved from an authenticated richer structure or reported unsupported."
+    },
+    "domain_status": "These source constraints define the initial SPECTRE-like cohort to inspect. Final data-admission rules must also reconcile source formula conventions, isotope/radical policy, precursor ranges, observation selection and the learner's supported metadata.",
+    "learner_charge_recommendation": "Preserve formal charge information for otherwise admitted structures rather than assuming atom-wise zero charge from net neutrality. This does not resolve X14's own charge applicability gap.",
+    "required_counts": [
+      "Spectra, unique molecular identities and unique formulas per official fold.",
+      "Eligible and excluded records, with every exclusion reason.",
+      "Connectedness, chemical domain, formula/structure consistency, formal-charge availability and supported ion mode.",
+      "Instrument and collision-energy coverage, units and missingness.",
+      "Replicates, duplicate spectra and number of spectra per molecular identity.",
+      "Candidate-pool sizes, target coverage, ambiguous versus singleton pools and representability of every required candidate.",
+      "Exact structural overlap, candidate-negative exposure and relevant spectral overlap across training, validation, confirmation and SPECTRE DEV.",
+      "Availability of distinct same-formula molecules with suitably comparable measured spectra for replacement and reciprocal controls.",
+      "Exact molecular representation collisions and source-to-feature correspondence.",
+      "Projected training and inference resource requirements after cohort bounds are known."
+    ],
+    "population_rule": "Do not silently remove inconvenient decoys or add known correct structures. If a candidate pool cannot be fully represented, mark that task unavailable or define a separately reported filtered task before evaluating outcomes.",
+    "insufficient_data_rule": "Report insufficiency. Any broader chemistry/acquisition cohort requires an explicit scope revision; repeated spectra must not substitute for independent molecular diversity.",
+    "current_status": "Not implemented or executed by this design research."
+  },
+  "training_proposal": {
+    "supervision": "Verified spectrum-to-molecular-identity association.",
+    "non_supervision": "No label for physical fragment pathway, charge localization, hydrogen-transfer steps or correctness of individual saved mask alternatives.",
+    "candidate_negatives": "Distinct identities satisfying the same declared formula and ion constraints, drawn from the admitted competing-candidate task.",
+    "hard_negative_rule": "A fixed structural-similarity or candidate-pool rule may select informative negatives. Freeze it independently of the ten SPECTRE answers and avoid false negatives from identity aliases.",
+    "loss_family": "Query-balanced pairwise logistic ranking loss with declared regularization.",
+    "illustrative_loss": "mean_q mean_{Gminus in N_q} log(1+exp(s(R_q,Gminus)-s(R_q,Gplus))) + lambda*regularization",
+    "numerical_implementation": "Use a stable softplus implementation in the eventual training framework.",
+    "replicate_weighting": "Specify molecular-identity sampling or weighting so many spectra of one molecule do not dominate the intended structural task. Query balancing alone does not remove replicate imbalance.",
+    "splits": "Keep all spectra/energies/adducts of an identity grouped, preserve official structural partitions, and audit exposure through both positive and negative training records.",
+    "validation": "Fix architecture/preprocessing options, model-selection budget, random seeds and stopping rules before outcome review. Reserve an untouched external confirmation population.",
+    "spectre_dev": "The ten familiar SPECTRE queries are exposed regression cases, not the training set or independent confirmation. Their candidate rows are not independent identification problems.",
+    "pretrained_exposure": "If later selecting a pretrained component, audit spectrum–structure training exposure separately from molecule-only or unlabeled spectral pretraining.",
+    "training_budget": null,
+    "training_location": null,
+    "training_dependency_pins": null,
+    "launch_authority": false
+  },
+  "controls": {
+    "structure_only": {
+      "implementation": "Separately train a structure-only model using the same molecular representation and any permitted query context; give it a defensible capacity and model-selection budget.",
+      "invalid_substitute": "Zeroing or shuffling an already trained joint model is not a substitute for training this control.",
+      "feature_exclusion": "X4/X14 spectrum-dependent features cannot be called structure-only."
+    },
+    "spectrum_replacement": {
+      "replacement": "Use a different molecular identity with the same formula/adduct/polarity and declared comparable acquisition strata, whenever available.",
+      "fixed_items": "Preserve the original candidate pool and original evaluation labels to measure deliberate destruction of spectrum–structure correspondence.",
+      "context": "Freeze the treatment of context. Artificially equal model context does not establish equal real acquisition conditions.",
+      "donor_population": "Use a prespecified held-out donor population; record donor identity, selection rule and seed. Report whether the donor's true molecule occurs in the original candidate pool.",
+      "no_donor": "Unavailable control, without relaxing matching criteria after seeing results.",
+      "metric": "Evaluate changes in candidate preferences/ranks, not only changes in absolute score."
+    },
+    "reciprocal_pairs": {
+      "setup": "Distinct same-formula identities A and B, their authentic spectra R_A and R_B, one fixed candidate pair {A,B}, and identical prescribed model context.",
+      "desired_preferences": [
+        "s(R_A,A)>s(R_A,B)",
+        "s(R_B,B)>s(R_B,A)"
+      ],
+      "mathematical_point": "A deterministic structure-only prior under identical context cannot satisfy both strict preferences.",
+      "limits": "Acquisition/source artifacts can still distinguish spectra. Use appropriate controls and preserve actual condition differences.",
+      "selection": "Select pairs by a bounded rule before model outcomes. Ties are not successful strict preferences. Report unique molecular identities and dependence between pairs."
+    },
+    "existing_evidence_only": {
+      "when": "Only where comparable X4/X14 inference evidence exists within an explicitly bounded scope.",
+      "role": "Assess incremental value over SPECTRE's existing information.",
+      "limitation": "If this comparator cannot be formed in the external pilot, report that the pilot tests spectrum use, not demonstrated improvement beyond X4/X14.",
+      "no_implicit_full_benchmark_enumeration": true
+    },
+    "low_rank_reference": "Use the same fixed features and data to evaluate a simpler interaction model.",
+    "numerical_invariance": "Verify intended invariance to peak order, padding, candidate list order, unrelated candidates and batching before interpreting labels."
+  },
+  "readout_and_decision": {
+    "first_outputs": [
+      "Data admission and independence census.",
+      "Representation collision and invariance report.",
+      "Frozen model/preprocessing/training provenance and source commitments.",
+      "Candidate score and unavailable-state records for primary model and controls.",
+      "External discrimination metrics with query/molecule denominators and ties made explicit.",
+      "Controlled spectrum replacement and reciprocal-pair outcomes.",
+      "Only after a separately authorized SPECTRE readout: full candidate comparisons against retained evidence, with every regression preserved."
+    ],
+    "external_primary_metric_proposal": "MRR@25 on a prespecified external retrieval population, with a declared rule for replicate weighting. Report both query-level and molecule-balanced summaries.",
+    "unresolved_metric_details": [
+      "Primary aggregation choice",
+      "Tie handling",
+      "Minimum meaningful effect",
+      "Uncertainty procedure clustered by molecular identity",
+      "Multiplicity/model-selection allowance"
+    ],
+    "distinction": "These external pilot choices do not change SPECTRE's fixed query denominator, comparator guards or strict >5/7 gate.",
+    "freeze": "Close and verify inference inputs, scores, model identity and capture before SPECTRE correctness-label interpretation.",
+    "decision": "Useful external evidence earns consideration of a separately frozen SPECTRE integration policy. It does not itself authorize a new production order.",
+    "no_gain_claim": true
+  },
+  "model_route_comparison": [
+    {
+      "route": "Low-rank bilinear",
+      "reason": "Small explicit interaction reference.",
+      "limitation": "Depends strongly on fixed spectral features; linear interactions may be insufficient.",
+      "selection": "Reference"
+    },
+    {
+      "route": "Compact DeepSets with fingerprint interaction",
+      "reason": "Learns nonlinear spectral patterns with a modest candidate representation and model size.",
+      "limitation": "Training-data sufficiency and feature collisions remain open; no performance or affordability proof.",
+      "selection": "Recommended first model family"
+    },
+    {
+      "route": "MIST-derived component",
+      "reason": "Formula-aware learned spectrum representation with documented molecular retrieval precedent.",
+      "limitation": "Exact checkpoint provenance, formula preprocessing, relevant overlap, fixes, dependencies and native affordability must be admitted.",
+      "selection": "Future controlled alternative"
+    },
+    {
+      "route": "DreaMS-derived component",
+      "reason": "Large pretrained spectral representation, adaptable to downstream tasks.",
+      "limitation": "A spectral embedding needs a compatible candidate-scoring head; independence and full inference resources remain unverified. The paper explicitly qualifies its fingerprint predictor as proof of concept.",
+      "selection": "Future controlled alternative"
+    }
+  ],
+  "runtime_and_binding": {
+    "inherited_evaluation_budget": {
+      "job_memory_bytes": 2147483648,
+      "overall_seconds": 900
+    },
+    "scope": "The governed scientific process and Job descendants must include complete preprocessing, molecular features, model inference and required capture. Do not hide expensive embedding computation outside measured scope.",
+    "installed_environment_is_not_active_admission": true,
+    "local_findings": "Recent saved-record releases explicitly use standard-library/project dependencies only. Historical X14 RDKit authorization does not automatically activate all packages in a new release.",
+    "platform_availability": "Official PyTorch CPU distribution lists a standard-GIL CPython3.14 win-amd64 wheel. This is a packaging route, not proof that any full model dependency stack is compatible or qualified.",
+    "inference_route": "Select the scientifically justified model, then qualify its complete frozen inference. A shallow model may be exported to explicitly pinned array operations if numerical correspondence is verified.",
+    "training_route": "Use a separately specified training framework and resource budget. Avoid building a custom gradient engine merely to avoid a training dependency.",
+    "bind_before_run": [
+      "Exact data/feature contract",
+      "Model architecture and trained weight hashes",
+      "Training provenance",
+      "Dependency and native library identities",
+      "Precision and finite-value rules",
+      "Batching and thread policy",
+      "Input/capture limits",
+      "Reference-versus-native numerical correspondence",
+      "Tie/unavailable semantics",
+      "Measured complete memory and runtime"
+    ],
+    "affordability_status": "Untested."
+  },
+  "spectre_integration_and_gates": {
+    "ordering_policy_selected": false,
+    "preserved": "X4 foundation and X14's documented improvement, including its unresolved applicability state.",
+    "policy_requirements": "Specify uniformly which comparisons may change and how ties and unavailable evidence behave. Restricted comparisons alone do not guarantee preservation of current first places.",
+    "expanded_mrr25": "strictly greater than 5/7",
+    "twenty_guard_definition": "For each frozen query/pool, RR25_new >= max(RR25_X4, RR25_X14). Compare reciprocal-rank contributions, not the maximum numerical rank.",
+    "complete_evidence": true,
+    "complete_computation": true,
+    "fallback_allowed": false,
+    "x14_charge_gap": "Still separate. A learned score does not make unsupported X14 fields complete.",
+    "mission_mrr25": "1.0000",
+    "coverage": "The reported expanded population contains nine of ten correct structures, so its fixed-pool ceiling is0.9000. Candidate coverage needs a separate general method to reach1.0000; this layer does not add known answers.",
+    "closed_branches": [
+      "IPR1",
+      "OMR1",
+      "SPC",
+      "X16"
+    ],
+    "cfm_id": "Parked"
+  },
+  "next_deliverables": [
+    {
+      "step": 1,
+      "name": "Data and representation census preparation",
+      "scope": "Bind official public payload commitments; define SPECTRE-like eligibility, split/overlap checks, input-selection alignment and candidate representation audit. No model fitting."
+    },
+    {
+      "step": 2,
+      "name": "Bounded census return",
+      "scope": "Verify admitted payload bytes, report independent eligible identities, controls, pool coverage and feature collisions; use approved execution context."
+    },
+    {
+      "step": 3,
+      "name": "Frozen small-model training specification",
+      "scope": "Choose exact feature dimensions/encoding and architecture from the outcome-independent audit; bind training budget, selection budget, controls and external metrics before fitting."
+    },
+    {
+      "step": 4,
+      "name": "External learned compatibility pilot",
+      "scope": "Train and evaluate primary model and controls under that specification. Report failure or gain without substituting it for SPECTRE advancement."
+    },
+    {
+      "step": 5,
+      "name": "Native score-only binding, then separate integration proposal",
+      "scope": "Qualify exact frozen inference within2GiB/900seconds; only a separately frozen SPECTRE ranking policy can be assessed under existing gates."
+    }
+  ],
+  "source_evidence": {
+    "local_documents_read_without_execution": [
+      {
+        "path": "inputs/ipr1_native/hfa_windows_release_v0_2_0/science/parent/science/vendor/rcs1/vendor/parent/structure_constraints.py",
+        "bytes": 14648,
+        "sha256": "71A6809E02C0189CDC8741417A99FEC8D91A50478E1712CC5EF4F8D966194E54"
+      },
+      {
+        "path": "inputs/ipr1_native/hfa_windows_release_v0_2_0/science/parent/science/vendor/rcs1/contracts/RCS1_PRE.json",
+        "bytes": 8471,
+        "sha256": "77C2A8D34FFBEDD611CC449448771CD4138AF3C65A543C92D61D1D6ABC1912D7"
+      },
+      {
+        "path": "work/saved_provenance_native_static_review_5593fef8/contracts/NATIVE_RELEASE.json",
+        "bytes": 2954,
+        "sha256": "4DAB3A16A6BE52C904B904264A3D251AB7E9BD4088576E10B68BCF60F9F13A54"
+      },
+      {
+        "path": "work/omr1_return_review_91c30c7e/RUNTIME_IDENTITY.json",
+        "bytes": 23515,
+        "sha256": "FD7550AFA07E762038A405FF89DE5BCDA67ECBF4A0A9C0513C21A2A24D955FCC"
+      }
+    ],
+    "project_results": "Scientific outcomes are carried from the supplied completed-review history and preserved protocol; no scientific result was recalculated in this design work.",
+    "web_sources": [
+      {
+        "id": "MassSpecGym_official_code",
+        "url": "https://github.com/pluskal-lab/MassSpecGym",
+        "supports": "Published simple DeepSets spectrum-to-fingerprint example and retrieval framework; not evidence of suitability or performance for this design."
+      },
+      {
+        "id": "MassSpecGym_v1_5_card",
+        "url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/blob/018a9542378725cf5620423f930608730c36dd8c/README.md",
+        "supports": "Versioned schema, standardized SMILES, candidate file identities and formula-conditioned task."
+      },
+      {
+        "id": "MassSpecGym_2024",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/c6c31413d5c53b7d1c343c1498734b0f-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "supports": "Benchmark task and structural partition precedent."
+      },
+      {
+        "id": "MassSpecGym_Wild_v2",
+        "url": "https://arxiv.org/html/2606.19624v2",
+        "status": "Preprint, v2 revised2026-10-29",
+        "supports": "Reported canonicalization artifacts, training contamination and remaining candidate-pool prior bias; rationale for controls, not proof this design will fail or succeed."
+      },
+      {
+        "id": "DeepSets",
+        "url": "https://papers.nips.cc/paper_files/paper/2017/file/f22e4747da1aa27e363d86d40ff442fe-Paper.pdf",
+        "supports": "Permutation-invariant set architecture."
+      },
+      {
+        "id": "RDKit_Morgan_API",
+        "url": "https://www.rdkit.org/docs/source/rdkit.Chem.rdFingerprintGenerator.html",
+        "supports": "Explicit Morgan configuration and atom-to-bit provenance capabilities. Current online documentation does not select a new SPECTRE provider version."
+      },
+      {
+        "id": "MIST",
+        "url": "https://dspace.mit.edu/entities/publication/d51169d1-ed57-42bf-b921-1176ff233def",
+        "supports": "Formula-aware learned structural retrieval precedent."
+      },
+      {
+        "id": "DreaMS",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13090125/",
+        "supports": "Mass-aware learned spectral representation,116millionparameters and qualified fingerprint-prediction claim."
+      },
+      {
+        "id": "PyTorch_CPU_wheels",
+        "url": "https://download.pytorch.org/whl/cpu/torch/",
+        "supports": "Standard-GIL CPython3.14 Windowsx64 wheel availability; no installed-package or model qualification claim."
+      }
+    ]
+  },
+  "activity": {
+    "performed": [
+      "Public primary-source research",
+      "Read-only review of governing local source/contracts",
+      "Design arithmetic for illustrative parameter storage",
+      "Creation and static validation of this design note"
+    ],
+    "bulk_dataset_downloads": 0,
+    "project_functions_executed": 0,
+    "project_tests_executed": 0,
+    "private_molecular_calculations": 0,
+    "fingerprint_audits_executed": 0,
+    "new_model_training_runs": 0,
+    "new_candidate_scores": 0,
+    "new_rankings": 0,
+    "new_mrr_calculations": 0,
+    "windows_attempts": 0,
+    "model_improvement_demonstrated": false
+  }
+}
+

@@ -41,7 +41,7 @@ Original: `SPECTRE_Master_Archive_2026-12-02.zip` → `Originals/Foundations-and
 Original SHA-256: `b88714c15d1215866b6102b0b676d21e98f5173a6c4876f3b2005a4c0a7a810b`.
 
 - [Read published source](../history/records/Foundations-and-other/PSS_SPECTRE_EXTENSIVE_HANDOFF_RCS1_v1.0.0.md)
-- [Read published source](../history/releases/objects/b8/b88714c15d1215866b6102b0b676d21e98f5173a6c4876f3b2005a4c0a7a810b.md)
+- [Read published source](../history/releases/objects/b88714c15d1215866b6102b0b676d21e98f5173a6c4876f3b2005a4c0a7a810b)
 
 ## S05
 
@@ -72,7 +72,7 @@ Original: `SPECTRE_Master_Archive_2026-12-02.zip` → `Originals/R166-R175/SPECT
 Original SHA-256: `4380d3f5c34cfa6f02a7f4d5b95b32f5a4faea5ea33629d7c1e972bb70b2e05a`.
 
 - [Read published source](../history/records/R166-R175/SPECTRE_R170_ordinary_Enveda.md)
-- [Read published source](../history/releases/objects/43/4380d3f5c34cfa6f02a7f4d5b95b32f5a4faea5ea33629d7c1e972bb70b2e05a.md)
+- [Read published source](../history/releases/objects/4380d3f5c34cfa6f02a7f4d5b95b32f5a4faea5ea33629d7c1e972bb70b2e05a)
 - [Read published source](../research/workspaces/later/spectre170/deliver/SPECTRE_R170_ordinary_Enveda.md)
 
 ## S08
@@ -85,7 +85,7 @@ Original SHA-256: `658a842b2a5fb01540af00d545b300ef8ffdfc95708ebe3ee96915a428236
 
 - [Read published source](../foundations/PSS_SPECTRE_S1.2B_Comparative_Research_Package_v0.1.0.zip/SPECTRE_S1.2B_COMPARATIVE_METHOD_MATRIX_v0.1.0.csv)
 - [Read published source](../history/records/Foundations-and-other/SPECTRE_S1.2B_COMPARATIVE_METHOD_MATRIX_v0.1.0.csv)
-- [Read published source](../history/releases/objects/65/658a842b2a5fb01540af00d545b300ef8ffdfc95708ebe3ee96915a428236eb1.csv)
+- [Read published source](../history/releases/objects/658a842b2a5fb01540af00d545b300ef8ffdfc95708ebe3ee96915a428236eb1)
 
 ## S09
 
@@ -145,7 +145,7 @@ Original: `PSS_SPECTRE_H3_E3_X4_BRANCH_EVIDENCE_CORE_v0.1.0.zip` → `review/src
 
 Original SHA-256: `c9376068fc52d826b7d40980ea511ffaa908951181a9cc6fcb38b6a8992d7dfe`.
 
-- [Read published source](../history/releases/objects/c9/c9376068fc52d826b7d40980ea511ffaa908951181a9cc6fcb38b6a8992d7dfe.py)
+- [Read published source](../history/releases/objects/c9376068fc52d826b7d40980ea511ffaa908951181a9cc6fcb38b6a8992d7dfe)
 
 ## S15
 
@@ -155,7 +155,7 @@ Original: `PSS_SPECTRE_RCS1_WINDOWS_RELEASE_v0.1.1.zip` → `science/src/rcs1_co
 
 Original SHA-256: `dc2ad1400d1b041168121d9150dc3a5012b6adb5bff912f1afc4fbf007a870f1`.
 
-- [Read published source](../history/releases/objects/dc/dc2ad1400d1b041168121d9150dc3a5012b6adb5bff912f1afc4fbf007a870f1.py)
+- [Read published source](../history/releases/objects/dc2ad1400d1b041168121d9150dc3a5012b6adb5bff912f1afc4fbf007a870f1)
 
 ## S16
 
@@ -177,4 +177,5 @@ Original SHA-256: `6e96e7cbc56cbca841c0684e3dbed41c0f609adc4428a47ca9cf96737ee09
 
 - [Read published source](../history/records/R139-R165/SPECTRE_R162_protocol.json)
 - [Read published source](../research/workspaces/later/spectre162/deliver/SPECTRE_R162_protocol.json)
+
 
